@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUDE HOLLOWAY — Official Website &amp; Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Newsreader (Serif Display) + IBM Plex Mono (Typewriter/Liner Notes) + Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F4EE',
+            paperDark: '#EFEAE0',
+            ink: '#1E1C1A',
+            inkMuted: '#5C564F',
+            amberWarm: '#C47A3B',
+            vinylOrange: '#E87D3E',
+            borderLine: '#DCD5C8',
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle analog paper grain overlay */
+    .paper-grain {
+      background-image: radial-gradient(rgba(30, 28, 26, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* CSS Vinyl Record Showcase (Hero) */
+    .vinyl-disc {
+      background:
+        radial-gradient(circle at center, #1E1C1A 0%, #1E1C1A 5%, #F7F4EE 5.2%, #F7F4EE 18%, #C47A3B 18.2%, #E87D3E 18.6%, #F09356 26%, transparent 26.5%),
+        repeating-radial-gradient(
+          circle at center,
+          rgba(30, 28, 26, 0.14) 0px,
+          rgba(30, 28, 26, 0.14) 1px,
+          transparent 1.5px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 30% 30%, rgba(255, 232, 210, 0.45), rgba(232, 125, 62, 0.88) 45%, rgba(196, 122, 59, 0.96) 100%);
+      box-shadow: 0 20px 40px -12px rgba(30, 28, 26, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vinyl-wrap:hover .vinyl-disc {
+      transform: translateX(42px) rotate(24deg);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinSlow 8s linear infinite;
+    }
+
+    .sleeve-texture {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.24) 100%),
+        #221F1C;
+      box-shadow: 0 22px 44px -15px rgba(30, 28, 26, 0.35);
+    }
+
+    /* Product Card Mini Vinyl Peek Animation */
+    .store-card .mini-vinyl {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .store-card:hover .mini-vinyl {
+      transform: translateX(22px) rotate(28deg);
+    }
+
+    /* Product Detail Modal Transitions & Large Vinyl Showcase */
+    .product-modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .product-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .product-modal-panel {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-modal-backdrop.open .product-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    .modal-vinyl-disc {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-vinyl-wrap:hover .modal-vinyl-disc {
+      transform: translateX(48px) rotate(28deg);
+    }
+
+    /* Smooth accordion reveal */
+    .track-note {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .track-item.open .track-note {
+      grid-template-rows: 1fr;
+    }
+    .track-note-inner {
+      overflow: hidden;
+    }
+
+    /* Slide-over Bag Drawer */
+    .bag-drawer {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F4EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCD5C8;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C47A3B;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-vinylOrange/25 selection:text-ink">
+
+  <!-- Sticky Minimal Header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-borderLine">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-serif text-xl sm:text-2xl tracking-tight font-medium text-ink flex items-center gap-2.5 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-vinylOrange inline-block"></span>
+        JUDE HOLLOWAY
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono text-xs tracking-wider uppercase text-inkMuted">
+        <a href="#music" class="hover:text-ink transition-colors">Music</a>
+        <a href="#tour" class="hover:text-ink transition-colors">Tour</a>
+        <a href="#store" class="hover:text-ink transition-colors">Store</a>
+        <a href="#press" class="hover:text-ink transition-colors">Press</a>
+        <a href="#updates" class="hover:text-ink transition-colors">Updates</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Bag Button with Live Item Count Badge -->
+        <button id="open-bag-btn" type="button" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider border border-ink px-3.5 py-2 hover:bg-ink hover:text-paper transition-colors">
+          <span>Bag</span>
+          <span id="header-bag-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 bg-vinylOrange text-paper text-[10px] font-semibold">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden font-mono text-xs uppercase tracking-wider border border-borderLine px-3 py-2 text-ink">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderLine bg-paper px-5 py-4 space-y-3 font-mono text-xs uppercase tracking-wider">
+      <a href="#music" class="block py-1 text-inkMuted hover:text-ink mobile-link">Music</a>
+      <a href="#tour" class="block py-1 text-inkMuted hover:text-ink mobile-link">Tour</a>
+      <a href="#store" class="block py-1 text-inkMuted hover:text-ink mobile-link">Store (16)</a>
+      <a href="#press" class="block py-1 text-inkMuted hover:text-ink mobile-link">Press</a>
+      <a href="#updates" class="block py-1 text-amberWarm font-medium mobile-link">Updates / SMS</a>
+    </div>
+  </header>
+
+  <main id="top" class="paper-grain">
+
+    <!-- Hero Section (No Stats Strip) -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-24 sm:pb-28 border-b border-borderLine">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-inkMuted border border-borderLine bg-paperDark/60 px-3 py-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberWarm"></span>
+            AUSTIN, TX &bull; COLUMBIA RECORDS / HOLLOWAY MANAGEMENT
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.35rem] leading-[1.03] tracking-[-0.02em] text-ink font-medium">
+            Every Town<br />
+            <span class="italic font-normal text-ink/90">There’s a Darling</span>
+          </h1>
+
+          <p class="font-mono text-sm sm:text-[15px] leading-relaxed text-inkMuted max-w-xl">
+            The sophomore album. Out now via Columbia Records. Produced by Liam Holloway.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#music" class="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs uppercase tracking-wider px-5 py-3.5 hover:bg-amberWarm transition-colors">
+              <span>Listen Now</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+            <a href="#store" class="inline-flex items-center gap-2 border border-ink text-ink font-mono text-xs uppercase tracking-wider px-5 py-3.5 hover:bg-paperDark transition-colors">
+              <span>Shop All 16 Variants</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Spinning Vinyl Showcase -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="vinyl-wrap relative w-[290px] sm:w-[340px] h-[270px] sm:h-[310px] flex items-center cursor-pointer" onclick="playPreviewByIndex(10)" title="Click to preview Every Town There's a Darling">
+            <!-- Translucent Light-Orange LP peeking out -->
+            <div id="hero-vinyl-disc" class="vinyl-disc absolute right-0 sm:right-2 w-[235px] sm:w-[270px] h-[235px] sm:h-[270px] rounded-full translate-x-6 sm:translate-x-8 flex items-center justify-center">
+              <div class="text-[8px] font-mono uppercase tracking-[0.2em] text-ink/70 -translate-y-7 select-none">SIDE A</div>
+            </div>
+
+            <!-- Grainy Charcoal/Cream Sleeve -->
+            <div class="sleeve-texture relative z-10 w-[235px] sm:w-[270px] h-[235px] sm:h-[270px] p-5 flex flex-col justify-between text-paper border border-ink/40">
+              <div class="flex items-start justify-between">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/70">COLUMBIA / 2025</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 border border-vinylOrange/70 text-vinylOrange">LP2</span>
+              </div>
+
+              <!-- Minimal DMV-style portrait silhouette frame -->
+              <div class="my-auto flex flex-col items-center">
+                <div class="w-24 h-28 bg-paperDark/90 border border-paper/20 flex flex-col items-center justify-end overflow-hidden shadow-inner relative">
+                  <div class="w-9 h-10 rounded-full bg-ink/85 mb-1"></div>
+                  <div class="w-16 h-10 rounded-t-2xl bg-ink/85"></div>
+                  <span class="absolute top-1.5 left-1.5 font-mono text-[7px] text-ink/60 tracking-widest">TX-0815</span>
+                </div>
+              </div>
+
+              <div class="border-t border-paper/20 pt-2.5 flex items-end justify-between">
+                <div>
+                  <div class="font-serif text-lg leading-none tracking-tight">ETTaD</div>
+                  <div class="font-mono text-[9px] uppercase tracking-wider text-paper/65 mt-1">12 TRACKS &bull; OUT NOW</div>
+                </div>
+                <span class="font-mono text-[9px] text-vinylOrange uppercase tracking-wider">Click to Play</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Physical Store Section (All 16 Items) -->
+    <section id="store" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-borderLine">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-amberWarm mb-2">Columbia Records / Holloway Management &bull; Official Webstore</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">Vinyl &amp; Physical Releases</h2>
+        </div>
+        <div class="font-mono text-xs text-inkMuted">
+          Showing <span id="store-showing-count" class="text-ink font-semibold">16</span> of 16 editions
+        </div>
+      </div>
+
+      <!-- Album Filter Tabs & Format Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10 pb-5 border-b border-borderLine">
+        <div id="store-album-tabs" class="flex flex-wrap gap-2">
+          <button data-album="all" class="store-tab-btn font-mono text-xs uppercase tracking-wider px-3.5 py-2 border border-ink bg-ink text-paper transition-colors">
+            All (16)
+          </button>
+          <button data-album="ettad" class="store-tab-btn font-mono text-xs uppercase tracking-wider px-3.5 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+            Every Town There's a Darling (11)
+          </button>
+          <button data-album="jude" class="store-tab-btn font-mono text-xs uppercase tracking-wider px-3.5 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+            Jude (4)
+          </button>
+          <button data-album="singles" class="store-tab-btn font-mono text-xs uppercase tracking-wider px-3.5 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+            Singles (1)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <label for="format-filter" class="font-mono text-[11px] uppercase tracking-wider text-inkMuted shrink-0">Format:</label>
+          <select id="format-filter" class="bg-paper border border-ink/40 font-mono text-xs text-ink px-3 py-2 focus:outline-none focus:border-ink cursor-pointer">
+            <option value="all">All Formats</option>
+            <option value='12" LP'>12" LP</option>
+            <option value='7" Single'>7" Single</option>
+            <option value="CD">CD</option>
+            <option value="Cassette">Cassette</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 16-Item Product Grid -->
+      <div id="store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Discography / Music Section -->
+    <section id="music" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-borderLine">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-amberWarm mb-2">Discography &bull; Session Credits</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">Music &amp; Liner Notes</h2>
+        </div>
+        <p class="font-mono text-xs text-inkMuted max-w-sm">
+          Select an album below. Click any track to inspect producer credits, session notes, or launch the preview bar.
+        </p>
+      </div>
+
+      <!-- Interactive Album Tabs -->
+      <div id="album-tabs" class="flex flex-wrap gap-2 mb-8 border-b border-borderLine pb-4">
+        <button data-tab="ettad" class="tab-btn font-mono text-xs uppercase tracking-wider px-4 py-2 border border-ink bg-ink text-paper transition-colors">
+          Every Town There's a Darling (2025 LP)
+        </button>
+        <button data-tab="jude" class="tab-btn font-mono text-xs uppercase tracking-wider px-4 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+          Jude (2022 LP)
+        </button>
+        <button data-tab="second-guessing" class="tab-btn font-mono text-xs uppercase tracking-wider px-4 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+          Second Guessing (2023 EP)
+        </button>
+        <button data-tab="singles" class="tab-btn font-mono text-xs uppercase tracking-wider px-4 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+          Singles
+        </button>
+      </div>
+
+      <!-- Tab Header Meta -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-paperDark/70 border border-borderLine px-5 py-3.5 mb-4 font-mono text-xs">
+        <div id="album-meta-title" class="text-ink font-medium">Every Town There's a Darling (2025 LP &mdash; 41:51)</div>
+        <div id="album-meta-sub" class="text-inkMuted">Produced by Liam Holloway &bull; Columbia Records</div>
+      </div>
+
+      <!-- Tracklist Container -->
+      <div id="tracklist-container" class="border-t border-borderLine">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Tour Dates Section -->
+    <section id="tour" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-borderLine">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-amberWarm mb-2">Live Routing &bull; Face Value Only</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight">Every Town Live</h2>
+        </div>
+
+        <!-- Tour Toggle Buttons -->
+        <div class="inline-flex flex-wrap gap-2">
+          <button id="tour-eu-btn" type="button" class="font-mono text-xs uppercase tracking-wider px-4 py-2 border border-ink bg-ink text-paper transition-colors">
+            Spring 2026 &mdash; UK &amp; Europe
+          </button>
+          <button id="tour-na-btn" type="button" class="font-mono text-xs uppercase tracking-wider px-4 py-2 border border-borderLine text-inkMuted hover:border-ink hover:text-ink transition-colors">
+            Fall 2025 &mdash; North America
+          </button>
+        </div>
+      </div>
+
+      <div id="tour-banner" class="font-mono text-xs text-inkMuted bg-paperDark/60 border border-borderLine px-4 py-3 mb-6 flex flex-wrap justify-between gap-2">
+        <span>European Theater Leg &bull; Strict 10:45 PM local curfew</span>
+        <span class="text-ink">No VIP packages &bull; Face value only</span>
+      </div>
+
+      <!-- Tour Rows -->
+      <div id="tour-list" class="border-t border-borderLine">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Press & SMS Signup Section -->
+    <section id="press" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b border-borderLine">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Press Quotes -->
+        <div class="lg:col-span-7 space-y-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-amberWarm">Selected Press</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight mb-6">Reviews &amp; Features</h2>
+
+          <blockquote class="border border-borderLine bg-paperDark/45 p-6">
+            <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-3">
+              <span class="text-ink font-semibold uppercase tracking-wider">Variety</span>
+              <span>May 19, 2025 &bull; Chris Willman</span>
+            </div>
+            <p class="font-serif text-xl sm:text-2xl leading-snug text-ink">
+              &ldquo;They're not chasing a microwave hit every six months; they're building a catalog.&rdquo;
+            </p>
+          </blockquote>
+
+          <blockquote class="border border-borderLine bg-paperDark/45 p-6">
+            <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-3">
+              <span class="text-ink font-semibold uppercase tracking-wider">Pitchfork</span>
+              <span class="border border-amberWarm/50 text-amberWarm px-2 py-0.5">7.4 / 10</span>
+            </div>
+            <p class="font-serif text-xl sm:text-2xl leading-snug text-ink">
+              &ldquo;Holloway didn’t need 14 vinyl variants or a manufactured feud to make people listen—just his brother behind the board, a handful of songs that actually hold up at 8:00 AM.&rdquo;
+            </p>
+          </blockquote>
+
+          <blockquote class="border border-borderLine bg-paperDark/45 p-6">
+            <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-3">
+              <span class="text-ink font-semibold uppercase tracking-wider">Rolling Stone</span>
+              <span>June 2025 &bull; Live Feature</span>
+            </div>
+            <p class="font-serif text-xl sm:text-2xl leading-snug text-ink">
+              &ldquo;Zero LED screens, warm amber tungsten washes, and a band that plays like they still rehearse in the same Austin garage.&rdquo;
+            </p>
+          </blockquote>
+        </div>
+
+        <!-- SMS Presale & Restock Signup -->
+        <div id="updates" class="lg:col-span-5 flex flex-col justify-center">
+          <div class="border border-ink bg-paperDark/60 p-7 sm:p-8 space-y-5">
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-amberWarm">Direct Line &bull; SMS Alerts</p>
+            <h3 class="font-serif text-3xl leading-tight font-medium">Get restock alerts before the next pressing sells out.</h3>
+            <p class="font-mono text-xs text-inkMuted leading-relaxed">
+              No spam, no algorithm. Just early links for signed webstore drops, 8 AM indie pop-up pins, and theater presales.
+            </p>
+            <form id="sms-form" class="space-y-3 pt-2">
+              <input
+                id="sms-input"
+                type="text"
+                required
+                placeholder="Mobile number or email address"
+                class="w-full bg-paper border border-ink/40 focus:border-ink focus:outline-none px-4 py-3 font-mono text-xs text-ink placeholder:text-inkMuted/70"
+              />
+              <button
+                type="submit"
+                class="w-full bg-ink text-paper font-mono text-xs uppercase tracking-wider px-6 py-3.5 hover:bg-amberWarm transition-colors"
+              >
+                Join SMS Restock List
+              </button>
+            </form>
+            <p id="sms-feedback" class="hidden font-mono text-xs text-amberWarm pt-1"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Realistic Footer -->
+  <footer class="bg-paper pt-14 pb-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-borderLine">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-serif text-xl tracking-tight font-medium">JUDE HOLLOWAY</div>
+          <p class="font-mono text-xs text-inkMuted max-w-xs leading-relaxed">
+            Austin, Texas. Physical orders fulfilled via Holloway Management &amp; Columbia Records direct store.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-inkMuted mb-3">Support &amp; Policies</div>
+          <ul class="space-y-2 font-mono text-xs text-ink/80">
+            <li><a href="#store" onclick="showToast('Shipping Policy: Orders ship within 3–5 business days from Austin, TX.')" class="hover:text-amberWarm transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="#updates" onclick="showToast('Privacy: SMS & email lists are never sold to third parties.')" class="hover:text-amberWarm transition-colors">Privacy Policy</a></li>
+            <li><a href="#store" onclick="showToast('Terms: Limited pressings are strictly 1 per customer.')" class="hover:text-amberWarm transition-colors">Terms of Sale</a></li>
+            <li><a href="mailto:store@judeholloway.example" class="hover:text-amberWarm transition-colors">Contact Holloway Mgmt</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-inkMuted mb-3">Listen &amp; Follow</div>
+          <ul class="space-y-2 font-mono text-xs text-ink/80">
+            <li><a href="#music" class="hover:text-amberWarm transition-colors">Spotify</a></li>
+            <li><a href="#music" class="hover:text-amberWarm transition-colors">Apple Music</a></li>
+            <li><a href="#music" class="hover:text-amberWarm transition-colors">YouTube</a></li>
+            <li><a href="#updates" class="hover:text-amberWarm transition-colors">Instagram</a></li>
+            <li><a href="#updates" class="hover:text-amberWarm transition-colors">X (Twitter)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-inkMuted">
+        <div>&copy; 2026 Columbia Records / Holloway Management (Austin, TX)</div>
+        <div>All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Bag Drawer Backdrop -->
+  <div id="bag-backdrop" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[1px] hidden" onclick="closeBag()"></div>
+
+  <!-- Slide-Over Bag Drawer -->
+  <aside id="bag-drawer" class="bag-drawer fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper border-l border-borderLine shadow-2xl flex flex-col" aria-label="Shopping Bag">
+    <div class="px-6 h-16 border-b border-borderLine flex items-center justify-between">
+      <div class="font-serif text-xl font-medium">Your Bag <span id="drawer-count-label" class="font-mono text-xs text-inkMuted ml-1">(0)</span></div>
+      <button type="button" onclick="closeBag()" class="font-mono text-xs uppercase tracking-wider text-inkMuted hover:text-ink border border-borderLine px-2.5 py-1">Close</button>
+    </div>
+
+    <div id="bag-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Populated via JS -->
+    </div>
+
+    <div class="border-t border-borderLine bg-paperDark/60 px-6 py-5 space-y-4">
+      <div class="flex items-center justify-between font-mono text-xs">
+        <span class="text-inkMuted uppercase tracking-wider">Subtotal</span>
+        <span id="bag-subtotal" class="text-ink font-semibold text-base">$0.00</span>
+      </div>
+      <p class="font-mono text-[10px] text-inkMuted">Taxes &amp; media mail shipping calculated at checkout.</p>
+      <button type="button" onclick="handleCheckout()" class="w-full bg-ink text-paper font-mono text-xs uppercase tracking-wider py-3.5 hover:bg-amberWarm transition-colors">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-5 z-[60] hidden bg-ink text-paper font-mono text-xs px-4 py-3 shadow-xl border border-paper/15 max-w-sm"></div>
+
+  <!-- Product Detail Modal (What's Inside the Sleeve & Full Side A / Side B Tracklist) -->
+  <div id="product-modal-backdrop" class="product-modal-backdrop fixed inset-0 z-50 bg-ink/55 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6 overflow-y-auto" onclick="handleModalBackdropClick(event)">
+    <div id="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" class="product-modal-panel bg-paper border border-ink w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 border-b border-borderLine bg-paperDark/70 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-header-format" class="font-mono text-[10px] uppercase tracking-wider bg-ink text-paper px-2 py-0.5 shrink-0">12" LP</span>
+          <span id="modal-header-retailer" class="font-mono text-[10px] uppercase tracking-wider text-inkMuted truncate">Wide Retail</span>
+        </div>
+        <button id="modal-close-btn" type="button" onclick="closeProductModal()" aria-label="Close product details" class="font-mono text-xs uppercase tracking-wider border border-borderLine px-3 py-1.5 text-ink hover:bg-ink hover:text-paper transition-colors shrink-0">
+          Close &times;
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="product-modal-body" class="overflow-y-auto p-5 sm:p-8 space-y-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Audio Preview Player Bar -->
+  <div id="preview-bar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-ink text-paper border-t border-paper/15 shadow-2xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="preview-prev" type="button" class="font-mono text-xs text-paper/70 hover:text-paper px-1.5 hidden sm:inline" aria-label="Previous track">&laquo;</button>
+        <button id="preview-toggle" type="button" class="w-9 h-9 border border-paper/30 flex items-center justify-center font-mono text-xs hover:bg-vinylOrange hover:border-vinylOrange transition-colors shrink-0" aria-label="Play or Pause">
+          ||
+        </button>
+        <button id="preview-next" type="button" class="font-mono text-xs text-paper/70 hover:text-paper px-1.5 hidden sm:inline" aria-label="Next track">&raquo;</button>
+        <div class="min-w-0">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-vinylOrange">Now Previewing</div>
+          <div class="flex items-center gap-2 truncate">
+            <span id="preview-title" class="font-serif text-sm sm:text-base truncate">Track Title</span>
+            <span id="preview-meta" class="font-mono text-[10px] text-paper/60 hidden md:inline">Liam Holloway</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Progress Scrubber -->
+      <div class="flex-1 max-w-xs hidden sm:flex items-center gap-3">
+        <span id="preview-time" class="font-mono text-[10px] text-paper/70 w-9 text-right">0:00</span>
+        <input id="progress-scrubber" type="range" min="0" max="100" value="0" class="flex-1 accent-vinylOrange cursor-pointer h-1" aria-label="Seek preview" />
+        <span id="preview-duration" class="font-mono text-[10px] text-paper/70 w-9">3:44</span>
+      </div>
+
+      <button type="button" onclick="closePreview()" class="font-mono text-[10px] uppercase tracking-wider text-paper/60 hover:text-paper px-2 py-1">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 16-ITEM PHYSICAL STORE CATALOG (Verbatim from Tracker)
+    // =========================================================================
+    const storeCatalog = [
+      {
+        id: 1,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Standard Black LP",
+        title: "Every Town There's a Darling — Standard Black LP",
+        edition: "Open",
+        format: '12" LP',
+        spec: 'Standard Black 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Open pressing (ongoing)",
+        retailer: "Wide Retail",
+        extras: "Gatefold jacket, lyric insert",
+        extrasList: [
+          "Heavyweight gatefold jacket with matte analog finish",
+          "Full-size printed lyric & session credits insert",
+          "Standard black 12\" vinyl pressing cut from 2-inch tape master",
+          "Anti-static inner dust sleeve"
+        ],
+        status: "In Stock",
+        stockText: "In Stock (850 left)",
+        restockNote: "Warehouse stock ready to ship within 3–5 business days from Austin, TX.",
+        price: 29.98,
+        inStock: true,
+        colorHex: "#1E1C1A",
+        accentHex: "#3B3733",
+        labelText: "ETTaD",
+        altCover: "STD",
+        bonusTrack: null
+      },
+      {
+        id: 2,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Webstore Signed LP",
+        title: "Every Town There's a Darling — Webstore Signed LP",
+        edition: "Limited (5,000)",
+        format: '12" LP',
+        spec: 'Cobalt Blue 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 5,000 copies worldwide",
+        retailer: "Webstore",
+        extras: "Signed art card, 180g vinyl",
+        extrasList: [
+          "Hand-signed art card by Jude Holloway (inserted inside jacket)",
+          "180g audiophile Cobalt Blue 12\" vinyl pressing",
+          "Gatefold jacket with full lyric & session credits insert",
+          "Holloway Management direct webstore exclusive sticker"
+        ],
+        status: "Out of Stock",
+        stockText: "Out of Stock",
+        restockNote: "First 5,000-unit batch sold out on release weekend. Join waitlist for cancellation restocks.",
+        price: 36.00,
+        inStock: false,
+        colorHex: "#1E40AF",
+        accentHex: "#3B82F6",
+        labelText: "SIGNED",
+        altCover: "LTD",
+        bonusTrack: null
+      },
+      {
+        id: 3,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Spotify Fans First LP",
+        title: "Every Town There's a Darling — Spotify Fans First LP",
+        edition: "Limited (3,000)",
+        format: '12" LP',
+        spec: 'Translucent Sky 12" LP (Alt Cover #1)',
+        cover: "Alt Cover #1",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 3,000 numbered copies",
+        retailer: "Spotify Fans First",
+        extras: "Numbered sleeve, poster",
+        extrasList: [
+          "Individually hand-numbered Alt Cover #1 sleeve",
+          "Translucent Sky Blue 12\" vinyl pressing",
+          "18\" × 24\" folded studio wall poster",
+          "Printed lyric & liner notes insert"
+        ],
+        status: "Out of Stock",
+        stockText: "Out of Stock",
+        restockNote: "Limited Spotify Fans First allocation fully claimed. No additional repress planned.",
+        price: 34.00,
+        inStock: false,
+        colorHex: "#7DD3FC",
+        accentHex: "#38BDF8",
+        labelText: "ALT #1",
+        altCover: "ALT1",
+        bonusTrack: null
+      },
+      {
+        id: 4,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Indie Exclusive LP",
+        title: "Every Town There's a Darling — Indie Exclusive LP",
+        edition: "Indie Exclusive (4,000)",
+        format: '12" LP',
+        spec: 'Cream Marble 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 4,000 copies (indie retail)",
+        retailer: "Indie Record Stores",
+        extras: "Indie-exclusive lyric zine",
+        extrasList: [
+          "Cream Marble 12\" vinyl (unique swirl pattern per disc)",
+          "Indie-exclusive 12-page printed lyric zine with 35mm session photos",
+          "Gatefold jacket with analog grain finish",
+          "Available through participating indie record stores (Waterloo, Grimey's & webstore)"
+        ],
+        status: "Low Stock",
+        stockText: "Low Stock (120 left)",
+        restockNote: "120 copies remaining from the 4,000-unit indie allocation. Limit 1 per customer.",
+        price: 32.00,
+        inStock: true,
+        colorHex: "#EDE6D6",
+        accentHex: "#C7BBA4",
+        labelText: "INDIE",
+        altCover: "IND",
+        bonusTrack: null
+      },
+      {
+        id: 5,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Target Exclusive LP",
+        title: "Every Town There's a Darling — Target Exclusive LP",
+        edition: "Retailer Exclusive (5,000)",
+        format: '12" LP',
+        spec: 'Opaque Silver 12" LP (Alt Cover #2)',
+        cover: "Alt Cover #2",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 5,000 copies (Target Exclusive)",
+        retailer: "Target",
+        extras: "Bonus track + photo booklet",
+        extrasList: [
+          "Opaque Silver 12\" vinyl pressing",
+          "Alternate Cover #2 jacket photography",
+          "Exclusive bonus acoustic track included on Side B",
+          "8-page full-color Austin studio photo booklet"
+        ],
+        status: "In Stock",
+        stockText: "In Stock (340 left)",
+        restockNote: "340 copies currently in warehouse stock.",
+        price: 31.99,
+        inStock: true,
+        colorHex: "#B5BAC0",
+        accentHex: "#8B929A",
+        labelText: "ALT #2",
+        altCover: "ALT2",
+        bonusTrack: { title: "Bonus Acoustic Track (Target Exclusive)", len: "3:26", prod: "Liam Holloway", note: "Stripped acoustic bonus track exclusive to the Target LP & CD editions." }
+      },
+      {
+        id: 6,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Urban Outfitters LP",
+        title: "Every Town There's a Darling — Urban Outfitters LP",
+        edition: "Retailer Exclusive (2,500)",
+        format: '12" LP',
+        spec: 'Smoky Amber 12" LP (Alt Cover #1)',
+        cover: "Alt Cover #1",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 2,500 copies (UO Exclusive)",
+        retailer: "Urban Outfitters",
+        extras: "Gatefold, foldout poster",
+        extrasList: [
+          "Smoky Amber translucent 12\" vinyl pressing",
+          "Alternate Cover #1 heavyweight gatefold jacket",
+          "Oversized foldout tour poster",
+          "Printed lyric & session credits inner sleeve"
+        ],
+        status: "Low Stock",
+        stockText: "Low Stock (60 left)",
+        restockNote: "Only 60 copies left from the 2,500-unit Urban Outfitters pressing.",
+        price: 34.00,
+        inStock: true,
+        colorHex: "#B86B2B",
+        accentHex: "#7A4217",
+        labelText: "ALT #1",
+        altCover: "ALT1",
+        bonusTrack: null
+      },
+      {
+        id: 7,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Barnes & Noble LP",
+        title: "Every Town There's a Darling — Barnes & Noble LP",
+        edition: "Retailer Exclusive (2,500)",
+        format: '12" LP',
+        spec: 'Sage Green 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 2,500 copies (B&N Exclusive)",
+        retailer: "Barnes & Noble",
+        extras: "Sticker sheet, lyric booklet",
+        extrasList: [
+          "Opaque Sage Green 12\" vinyl pressing",
+          "Custom die-cut Texas / tour sticker sheet",
+          "Printed lyric & Arlyn Studios session booklet",
+          "Heavyweight matte outer jacket"
+        ],
+        status: "In Stock",
+        stockText: "In Stock (180 left)",
+        restockNote: "180 copies ready to ship from warehouse.",
+        price: 32.99,
+        inStock: true,
+        colorHex: "#7E947A",
+        accentHex: "#556A51",
+        labelText: "B&N",
+        altCover: "LTD",
+        bonusTrack: null
+      },
+      {
+        id: 8,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Standard Jewel Case CD",
+        title: "Every Town There's a Darling — Standard Jewel Case CD",
+        edition: "Open",
+        format: "CD",
+        spec: "Standard Silver CD",
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Open pressing (ongoing)",
+        retailer: "Wide Retail",
+        extras: "16-page lyric booklet",
+        extrasList: [
+          "Standard clear jewel case with printed tray card",
+          "16-page full lyric & producer credits booklet",
+          "Standard silver CD mastered at full dynamic range"
+        ],
+        status: "In Stock",
+        stockText: "In Stock (620 left)",
+        restockNote: "620 units in stock and ready to ship.",
+        price: 13.98,
+        inStock: true,
+        colorHex: "#D1D5DB",
+        accentHex: "#9CA3AF",
+        labelText: "CD",
+        altCover: "STD",
+        bonusTrack: null
+      },
+      {
+        id: 9,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Target Exclusive CD",
+        title: "Every Town There's a Darling — Target Exclusive CD",
+        edition: "Retailer Exclusive (5,000)",
+        format: "CD",
+        spec: "Standard Silver CD (Alt Cover #2)",
+        cover: "Alt Cover #2",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 5,000 copies (Target Exclusive)",
+        retailer: "Target",
+        extras: "Bonus acoustic track, poster",
+        extrasList: [
+          "Alternate Cover #2 jewel case artwork",
+          "Includes exclusive bonus acoustic track (Track 13)",
+          "Foldout mini poster inserted inside front cover",
+          "Full 16-page lyric booklet"
+        ],
+        status: "In Stock",
+        stockText: "In Stock (290 left)",
+        restockNote: "290 units currently available.",
+        price: 14.99,
+        inStock: true,
+        colorHex: "#CBD5E1",
+        accentHex: "#64748B",
+        labelText: "ALT #2",
+        altCover: "ALT2",
+        bonusTrack: { title: "Bonus Acoustic Track (Target Exclusive)", len: "3:26", prod: "Liam Holloway", note: "Stripped acoustic bonus track exclusive to the Target LP & CD editions." }
+      },
+      {
+        id: 10,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Webstore Signed CD",
+        title: "Every Town There's a Darling — Webstore Signed CD",
+        edition: "Limited (4,000)",
+        format: "CD",
+        spec: "Standard Silver CD",
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 4,000 hand-signed copies",
+        retailer: "Webstore",
+        extras: "Hand-signed booklet",
+        extrasList: [
+          "Hand-signed front lyric booklet by Jude Holloway",
+          "Standard jewel case CD with full 16-page credits",
+          "Direct webstore exclusive release"
+        ],
+        status: "Out of Stock",
+        stockText: "Out of Stock",
+        restockNote: "All 4,000 signed booklets have been claimed. Join the waitlist for future restock drops.",
+        price: 18.00,
+        inStock: false,
+        colorHex: "#E2E8F0",
+        accentHex: "#94A3B8",
+        labelText: "SIGNED",
+        altCover: "LTD",
+        bonusTrack: null
+      },
+      {
+        id: 11,
+        albumKey: "ettad",
+        project: "Every Town There's a Darling",
+        variantName: "Webstore Translucent Cassette",
+        title: "Every Town There's a Darling — Webstore Translucent Cassette",
+        edition: "Limited (2,000)",
+        format: "Cassette",
+        spec: "Translucent Smoke Cassette",
+        cover: "Standard Cover",
+        releaseDate: "August 15, 2025",
+        pressingRun: "Limited to 2,000 copies",
+        retailer: "Webstore",
+        extras: "J-card with liner notes",
+        extrasList: [
+          "Translucent smoke cassette shell with white pad-print",
+          "Foldout J-card featuring complete tracklist & liner notes",
+          "Clear Norelco snap-case with Columbia Records spine stamp"
+        ],
+        status: "Low Stock",
+        stockText: "Low Stock (35 left)",
+        restockNote: "Only 35 cassettes remaining from the 2,000-unit run.",
+        price: 14.00,
+        inStock: true,
+        colorHex: "#4B4845",
+        accentHex: "#262320",
+        labelText: "TAPE",
+        altCover: "LTD",
+        bonusTrack: null
+      },
+      {
+        id: 12,
+        albumKey: "jude",
+        project: "Jude (2022)",
+        variantName: "Standard Black LP",
+        title: "Jude (2022) — Standard Black LP",
+        edition: "Open",
+        format: '12" LP',
+        spec: 'Standard Black 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "October 2022",
+        pressingRun: "Open pressing (ongoing)",
+        retailer: "Wide Retail",
+        extras: "Minimalist 35mm monochrome sleeve",
+        extrasList: [
+          "Minimalist 35mm monochrome outer jacket",
+          "Standard black 12\" vinyl pressing (12 LP tracks)",
+          "Printed inner sleeve with session credits"
+        ],
+        status: "In Stock",
+        stockText: "In Stock (420 left)",
+        restockNote: "420 copies available in warehouse stock.",
+        price: 27.98,
+        inStock: true,
+        colorHex: "#1E1C1A",
+        accentHex: "#3D3A36",
+        labelText: "JUDE",
+        altCover: "LP1",
+        bonusTrack: null
+      },
+      {
+        id: 13,
+        albumKey: "jude",
+        project: "Jude (2022)",
+        variantName: "Webstore Exclusive LP",
+        title: "Jude (2022) — Webstore Exclusive LP",
+        edition: "Limited (3,000)",
+        format: '12" LP',
+        spec: 'Translucent Smoke 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "October 2022",
+        pressingRun: "Limited to 3,000 copies",
+        retailer: "Webstore",
+        extras: "180g vinyl, numbered 35mm lyric insert",
+        extrasList: [
+          "180g heavyweight Translucent Smoke 12\" vinyl",
+          "Individually numbered 35mm photography lyric insert",
+          "Minimalist monochrome outer jacket"
+        ],
+        status: "Out of Stock",
+        stockText: "Out of Stock",
+        restockNote: "Sold out. Join the waitlist to be notified if a repress is scheduled.",
+        price: 32.00,
+        inStock: false,
+        colorHex: "#57534E",
+        accentHex: "#292524",
+        labelText: "SMOKE",
+        altCover: "LP1",
+        bonusTrack: null
+      },
+      {
+        id: 14,
+        albumKey: "jude",
+        project: "Jude (2022)",
+        variantName: "Target Exclusive LP",
+        title: "Jude (2022) — Target Exclusive LP",
+        edition: "Retailer Exclusive (4,000)",
+        format: '12" LP',
+        spec: 'Opaque Cream 12" LP (Alt Cover #1)',
+        cover: "Alt Cover #1",
+        releaseDate: "October 2022",
+        pressingRun: "Limited to 4,000 copies (Target Exclusive)",
+        retailer: "Target",
+        extras: "Bonus acoustic track, foldout poster",
+        extrasList: [
+          "Opaque Cream 12\" vinyl pressing",
+          "Alternate Cover #1 outer sleeve",
+          "Includes exclusive bonus acoustic track on Side B",
+          "Foldout monochrome wall poster"
+        ],
+        status: "Out of Stock",
+        stockText: "Out of Stock",
+        restockNote: "Out of print Target exclusive pressing.",
+        price: 29.99,
+        inStock: false,
+        colorHex: "#EFE7D5",
+        accentHex: "#D1C4AB",
+        labelText: "ALT #1",
+        altCover: "ALT1",
+        bonusTrack: { title: "Bonus Acoustic Track (Target Exclusive)", len: "3:18", prod: "Liam Holloway", note: "Acoustic bonus track exclusive to the Target pressing of Jude (2022)." }
+      },
+      {
+        id: 15,
+        albumKey: "jude",
+        project: "Jude (2022)",
+        variantName: "Urban Outfitters Exclusive LP",
+        title: "Jude (2022) — Urban Outfitters Exclusive LP",
+        edition: "Retailer Exclusive (2,500)",
+        format: '12" LP',
+        spec: 'Ruby Red 12" LP',
+        cover: "Standard Cover",
+        releaseDate: "October 2022",
+        pressingRun: "Limited to 2,500 copies (UO Exclusive)",
+        retailer: "Urban Outfitters",
+        extras: "Gatefold jacket, 35mm photo print",
+        extrasList: [
+          "Ruby Red 12\" vinyl pressing",
+          "Heavyweight gatefold jacket",
+          "Archival 35mm photo print card tucked inside sleeve"
+        ],
+        status: "Out of Stock",
+        stockText: "Out of Stock",
+        restockNote: "All 2,500 copies sold out.",
+        price: 32.00,
+        inStock: false,
+        colorHex: "#991B1B",
+        accentHex: "#5B0E0E",
+        labelText: "RUBY",
+        altCover: "LP1",
+        bonusTrack: null
+      },
+      {
+        id: 16,
+        albumKey: "singles",
+        project: "Mistletoe & Overtime (2024)",
+        variantName: '7" Translucent Red Vinyl',
+        title: 'Mistletoe & Overtime (2024) — 7" Translucent Red Vinyl',
+        edition: "Limited (3,000)",
+        format: '7" Single',
+        spec: 'Translucent Red 7" Single',
+        cover: "Standard 7\" Sleeve",
+        releaseDate: "November 2024",
+        pressingRun: "Limited to 3,000 copies",
+        retailer: "Webstore",
+        extras: "Instrumental B-side",
+        extrasList: [
+          "Translucent Red 7\" 45 RPM vinyl single",
+          "Printed die-cut holiday picture sleeve",
+          "Includes full Instrumental B-side cut from original studio stems"
+        ],
+        status: "Low Stock",
+        stockText: "Low Stock (45 left)",
+        restockNote: "45 copies left from the 3,000-unit holiday pressing.",
+        price: 15.00,
+        inStock: true,
+        colorHex: "#DC2626",
+        accentHex: "#991B1B",
+        labelText: "7\" RPM",
+        altCover: "45",
+        bonusTrack: null
+      }
+    ];
+
+    // Exact Side A / Side B Tracklists for Product Detail Modal
+    const modalTracklists = {
+      ettad: {
+        sideALabel: "Side A",
+        sideBLabel: "Side B",
+        sideA: [
+          { num: "01", title: "treason (intro)", len: "1:48", catalogIndex: 0 },
+          { num: "02", title: "Bad Thing", len: "3:16", catalogIndex: 1 },
+          { num: "03", title: "Sailor Moon", len: "3:41", catalogIndex: 2 },
+          { num: "04", title: "avidazen", len: "3:02", catalogIndex: 3 },
+          { num: "05", title: "Dog Years", len: "4:15", catalogIndex: 4 },
+          { num: "06", title: "Kiss Me, Connell", len: "3:12", catalogIndex: 5 }
+        ],
+        sideB: [
+          { num: "07", title: "Good Morning, Mike", len: "3:28", catalogIndex: 6 },
+          { num: "08", title: "Chain Reaction", len: "3:56", catalogIndex: 7 },
+          { num: "09", title: "Roll Away My Stone", len: "3:22", catalogIndex: 8 },
+          { num: "10", title: "Sunset Tower / You", len: "4:08", catalogIndex: 9 },
+          { num: "11", title: "Every Town There's a Darling", len: "3:44", catalogIndex: 10 },
+          { num: "12", title: "Cleats / Yes Ma'am", len: "3:59", catalogIndex: 11 }
+        ]
+      },
+      jude: {
+        sideALabel: "Side A",
+        sideBLabel: "Side B",
+        sideA: [
+          { num: "01", title: "Dinner & a Movie", len: "3:14", catalogIndex: 0 },
+          { num: "02", title: "The Lucky Star", len: "3:05", catalogIndex: 1 },
+          { num: "03", title: "I Like to Pretend", len: "3:12", catalogIndex: 2 },
+          { num: "04", title: "Done with the Day", len: "2:58", catalogIndex: 3 },
+          { num: "05", title: "Same Old Song", len: "3:15", catalogIndex: 4 },
+          { num: "06", title: "Head of the Love Club", len: "3:01", catalogIndex: 5 }
+        ],
+        sideB: [
+          { num: "07", title: "Take You Down", len: "3:11", catalogIndex: 6 },
+          { num: "08", title: "Full Moon", len: "3:34", catalogIndex: 7 },
+          { num: "09", title: "Paris, Country", len: "3:08", catalogIndex: 8 },
+          { num: "10", title: "My First Year as Batman", len: "3:11", catalogIndex: 9 },
+          { num: "11", title: "Million Times Over", len: "3:22", catalogIndex: 10 },
+          { num: "12", title: "Paige & Poynt", len: "3:07", catalogIndex: 11 }
+        ],
+        note: "Digital editions include bonus track \"Weekend Plans\" (Track 13)."
+      },
+      singles: {
+        sideALabel: "Side A (45 RPM)",
+        sideBLabel: "Side B (45 RPM)",
+        sideA: [
+          { num: "A", title: "Mistletoe & Overtime", len: "3:22", catalogIndex: 1 }
+        ],
+        sideB: [
+          { num: "B", title: "Mistletoe & Overtime (Instrumental)", len: "3:22", catalogIndex: 1 }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. TOUR DATA
+    // =========================================================================
+    const tourData = {
+      eu: {
+        bannerLeft: "Spring 2026 — UK & Europe • Theater-only routing",
+        bannerRight: "No VIP packages • Face value only",
+        dates: [
+          { date: "Apr 14, 2026", city: "Dublin, IE", venue: "3Olympia Theatre", status: "Sold Out" },
+          { date: "Apr 17, 2026", city: "London, UK", venue: "O2 Academy Brixton", status: "Sold Out" },
+          { date: "Apr 18, 2026", city: "London, UK", venue: "O2 Academy Brixton (Night 2)", status: "Low Tickets" },
+          { date: "Apr 21, 2026", city: "Paris, FR", venue: "L'Olympia", status: "Sold Out" },
+          { date: "Apr 24, 2026", city: "Amsterdam, NL", venue: "Paradiso", status: "Sold Out" }
+        ]
+      },
+      na: {
+        bannerLeft: "Fall 2025 — North America • Strict 10:45 PM Curfew",
+        bannerRight: "Completed Run • Archive Log",
+        dates: [
+          { date: "Oct 3–4, 2025", city: "Austin, TX", venue: "ACL Live at The Moody Theater", status: "Completed" },
+          { date: "Oct 11, 2025", city: "Nashville, TN", venue: "Ryman Auditorium", status: "Completed" },
+          { date: "Oct 21–22, 2025", city: "New York, NY", venue: "Beacon Theatre", status: "Completed" },
+          { date: "Nov 13, 2025", city: "Los Angeles, CA", venue: "The Wiltern / Kia Forum", status: "Completed" },
+          { date: "Nov 23, 2025", city: "Austin, TX", venue: "Moody Center", status: "Completed" }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. STORE RENDERING & FILTERS
+    // =========================================================================
+    let activeStoreAlbum = "all";
+    let activeStoreFormat = "all";
+    const storeGrid = document.getElementById("store-grid");
+    const storeShowingCount = document.getElementById("store-showing-count");
+    const formatFilter = document.getElementById("format-filter");
+
+    function renderProductGraphic(item) {
+      if (item.format === "Cassette") {
+        return `
+          <div class="w-32 h-20 rounded-sm border border-ink/25 shadow-md flex flex-col justify-between p-2 relative overflow-hidden" style="background: linear-gradient(135deg, ${item.colorHex}DD, ${item.accentHex}F5);">
+            <div class="bg-paper/90 px-1.5 py-0.5 flex justify-between items-center text-[7px] font-mono text-ink">
+              <span class="font-semibold">${item.labelText}</span>
+              <span>SIDE A</span>
+            </div>
+            <div class="flex items-center justify-center gap-6 my-auto">
+              <div class="w-5 h-5 rounded-full bg-paper/80 border-2 border-ink/60"></div>
+              <div class="w-8 h-3 bg-ink/40 border border-paper/30"></div>
+              <div class="w-5 h-5 rounded-full bg-paper/80 border-2 border-ink/60"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.format === "CD") {
+        return `
+          <div class="relative w-32 h-24 flex items-center justify-center">
+            <div class="mini-vinyl absolute right-2 w-20 h-20 rounded-full border border-ink/15 shadow-sm flex items-center justify-center" style="background: conic-gradient(from 45deg, ${item.colorHex}, #FFFFFF, ${item.accentHex}, #F3F4F6, ${item.colorHex});">
+              <div class="w-6 h-6 rounded-full bg-paper border border-ink/20"></div>
+            </div>
+            <div class="relative z-10 w-20 h-20 bg-ink text-paper border-2 border-paper/80 shadow-md p-2 flex flex-col justify-between -translate-x-4">
+              <span class="font-mono text-[6px] tracking-widest text-paper/65">${item.altCover}</span>
+              <span class="font-serif text-[11px] leading-none">${item.labelText}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 12" LP or 7" Single
+      const discSize = item.format === '7" Single' ? "w-16 h-16" : "w-20 h-20";
+      const sleeveBg = item.albumKey === "jude" ? "bg-[#2C2A27]" : "bg-[#1E1C1A]";
+      return `
+        <div class="relative w-32 h-24 flex items-center justify-center">
+          <div class="mini-vinyl absolute right-2 ${discSize} rounded-full border border-ink/15 shadow-md flex items-center justify-center" style="background: repeating-radial-gradient(circle at center, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1.5px, transparent 3.5px), radial-gradient(circle at 30% 30%, ${item.accentHex}, ${item.colorHex});">
+            <div class="w-6 h-6 rounded-full bg-paper border border-ink/25 flex items-center justify-center font-mono text-[5px] font-semibold text-ink">
+              ${item.format === '7" Single' ? '45' : 'A'}
+            </div>
+          </div>
+          <div class="relative z-10 w-20 h-20 ${sleeveBg} text-paper border border-ink/30 shadow-md p-2 flex flex-col justify-between -translate-x-4">
+            <span class="font-mono text-[6px] tracking-widest text-paper/60">${item.altCover}</span>
+            <div>
+              <div class="font-serif text-[11px] leading-none">${item.labelText}</div>
+              <div class="font-mono text-[5px] text-vinylOrange uppercase mt-0.5">${item.format}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === "In Stock") return "border-emerald-700/40 text-emerald-900 bg-emerald-50";
+      if (status === "Low Stock") return "border-amberWarm/60 text-amberWarm bg-amberWarm/10";
+      return "border-ink/25 text-inkMuted bg-paperDark";
+    }
+
+    function renderStore() {
+      const filtered = storeCatalog.filter(item => {
+        const albumMatch = activeStoreAlbum === "all" || item.albumKey === activeStoreAlbum;
+        const formatMatch = activeStoreFormat === "all" || item.format === activeStoreFormat;
+        return albumMatch && formatMatch;
+      });
+
+      storeShowingCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        storeGrid.innerHTML = `
+          <div class="col-span-full border border-borderLine bg-paperDark/40 p-10 text-center font-mono text-xs text-inkMuted">
+            No releases match that album and format combination. Try selecting "All Formats".
+          </div>
+        `;
+        return;
+      }
+
+      storeGrid.innerHTML = filtered.map(item => `
+        <article
+          class="store-card flex flex-col border border-borderLine bg-paperDark/35 p-4 justify-between transition-colors hover:border-ink/70 cursor-pointer group"
+          onclick="openProductModal(${item.id})"
+        >
+          <div>
+            <!-- Visual Area -->
+            <div class="h-36 bg-paper border border-borderLine mb-4 flex items-center justify-center relative overflow-hidden">
+              ${renderProductGraphic(item)}
+              <span class="absolute top-2 left-2 font-mono text-[9px] uppercase tracking-wider bg-ink text-paper px-1.5 py-0.5">${item.format}</span>
+              <span class="absolute top-2 right-2 font-mono text-[9px] uppercase tracking-wider border border-borderLine bg-paper/95 text-inkMuted px-1.5 py-0.5">${item.retailer}</span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-wider bg-ink/85 text-paper px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity">View Inside Sleeve</span>
+            </div>
+
+            <!-- Metadata Badges -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 border border-borderLine bg-paper text-inkMuted">${item.edition}</span>
+              <span class="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 border ${getStatusBadgeClass(item.status)}">${item.stockText}</span>
+            </div>
+
+            <!-- Title & Specs -->
+            <h3 class="font-serif text-[17px] leading-snug text-ink font-medium group-hover:text-amberWarm transition-colors">${item.title}</h3>
+            <p class="font-mono text-[11px] text-ink/80 mt-1.5">${item.spec}</p>
+            <p class="font-mono text-[10px] text-inkMuted mt-1 leading-relaxed">Extras: ${item.extras}</p>
+          </div>
+
+          <!-- Price & Action -->
+          <div class="mt-4 pt-3.5 border-t border-borderLine space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-sm font-semibold text-ink">$${item.price.toFixed(2)}</span>
+              <button type="button" onclick="event.stopPropagation(); openProductModal(${item.id})" class="font-mono text-[10px] uppercase tracking-wider text-inkMuted underline hover:text-ink">
+                View Details
+              </button>
+            </div>
+            ${
+              item.inStock
+                ? `<button type="button" onclick="event.stopPropagation(); addToBag(${item.id})" class="w-full font-mono text-[10px] uppercase tracking-wider border border-ink bg-ink text-paper px-3 py-2 hover:bg-amberWarm hover:border-amberWarm transition-colors">Add to Bag</button>`
+                : `<button type="button" onclick="event.stopPropagation(); joinWaitlist('${item.title.replace(/'/g, "\\'")}')" class="w-full font-mono text-[10px] uppercase tracking-wider border border-borderLine text-inkMuted px-3 py-2 hover:border-ink hover:text-ink transition-colors">Sold Out — Join Waitlist</button>`
+            }
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Store Filter Listeners
+    document.querySelectorAll(".store-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".store-tab-btn").forEach(b => {
+          b.classList.remove("bg-ink", "text-paper", "border-ink");
+          b.classList.add("border-borderLine", "text-inkMuted");
+        });
+        btn.classList.add("bg-ink", "text-paper", "border-ink");
+        btn.classList.remove("border-borderLine", "text-inkMuted");
+        activeStoreAlbum = btn.dataset.album;
+        renderStore();
+      });
+    });
+
+    formatFilter.addEventListener("change", (e) => {
+      activeStoreFormat = e.target.value;
+      renderStore();
+    });
+
+    // =========================================================================
+    // 4B. PRODUCT DETAIL MODAL (What's Inside the Sleeve & Tracklist)
+    // =========================================================================
+    const productModalBackdrop = document.getElementById("product-modal-backdrop");
+    const productModalBody = document.getElementById("product-modal-body");
+    const modalHeaderFormat = document.getElementById("modal-header-format");
+    const modalHeaderRetailer = document.getElementById("modal-header-retailer");
+
+    function renderLargeProductGraphic(item) {
+      if (item.format === "Cassette") {
+        return `
+          <div class="w-56 h-36 rounded-sm border border-ink/30 shadow-xl flex flex-col justify-between p-4 relative overflow-hidden" style="background: linear-gradient(135deg, ${item.colorHex}DD, ${item.accentHex}F5);">
+            <div class="bg-paper/95 px-2.5 py-1 flex justify-between items-center text-[10px] font-mono text-ink border border-ink/15">
+              <span class="font-semibold">${item.labelText}</span>
+              <span>SIDE A / B</span>
+            </div>
+            <div class="flex items-center justify-center gap-8 my-auto">
+              <div class="w-9 h-9 rounded-full bg-paper/85 border-[3px] border-ink/70"></div>
+              <div class="w-14 h-5 bg-ink/45 border border-paper/30"></div>
+              <div class="w-9 h-9 rounded-full bg-paper/85 border-[3px] border-ink/70"></div>
+            </div>
+            <div class="text-center font-mono text-[8px] uppercase tracking-[0.2em] text-paper/80">Columbia Records &bull; 2025</div>
+          </div>
+        `;
+      }
+
+      if (item.format === "CD") {
+        return `
+          <div class="modal-vinyl-wrap relative w-64 h-44 flex items-center justify-center cursor-pointer">
+            <div class="modal-vinyl-disc absolute right-4 w-36 h-36 rounded-full border border-ink/20 shadow-lg flex items-center justify-center" style="background: conic-gradient(from 45deg, ${item.colorHex}, #FFFFFF, ${item.accentHex}, #F3F4F6, ${item.colorHex});">
+              <div class="w-10 h-10 rounded-full bg-paper border border-ink/25"></div>
+            </div>
+            <div class="relative z-10 w-40 h-40 bg-ink text-paper border-2 border-paper/80 shadow-xl p-4 flex flex-col justify-between -translate-x-8">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[8px] tracking-widest text-paper/70">${item.altCover}</span>
+                <span class="font-mono text-[8px] px-1 border border-vinylOrange/70 text-vinylOrange">CD</span>
+              </div>
+              <div>
+                <div class="font-serif text-xl leading-none">${item.labelText}</div>
+                <div class="font-mono text-[7px] uppercase tracking-wider text-paper/60 mt-1">${item.cover}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Large 12" LP or 7" Single
+      const discSize = item.format === '7" Single' ? "w-32 h-32" : "w-44 h-44";
+      const sleeveBg = item.albumKey === "jude" ? "bg-[#2C2A27]" : "bg-[#1E1C1A]";
+      return `
+        <div class="modal-vinyl-wrap relative w-72 h-52 flex items-center justify-center cursor-pointer">
+          <div class="modal-vinyl-disc absolute right-2 ${discSize} rounded-full border border-ink/20 shadow-xl flex items-center justify-center translate-x-4" style="background: repeating-radial-gradient(circle at center, rgba(255,255,255,0.09) 0px, rgba(255,255,255,0.09) 1px, transparent 1.5px, transparent 3.5px), radial-gradient(circle at 30% 30%, ${item.accentHex}, ${item.colorHex});">
+            <div class="w-12 h-12 rounded-full bg-paper border border-ink/25 flex flex-col items-center justify-center font-mono text-[7px] font-semibold text-ink leading-tight">
+              <span>${item.format === '7" Single' ? '45 RPM' : '33 RPM'}</span>
+              <span class="text-[6px] text-inkMuted">SIDE A</span>
+            </div>
+          </div>
+          <div class="relative z-10 w-44 h-44 ${sleeveBg} text-paper border border-ink/35 shadow-2xl p-4 flex flex-col justify-between -translate-x-10">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[8px] tracking-widest text-paper/70">${item.altCover}</span>
+              <span class="font-mono text-[8px] px-1.5 py-0.5 border border-vinylOrange/70 text-vinylOrange">${item.cover}</span>
+            </div>
+            <div class="my-auto flex justify-center">
+              <div class="w-14 h-16 bg-paperDark/90 border border-paper/20 flex flex-col items-center justify-end overflow-hidden shadow-inner">
+                <div class="w-5 h-5 rounded-full bg-ink/85 mb-0.5"></div>
+                <div class="w-10 h-6 rounded-t-xl bg-ink/85"></div>
+              </div>
+            </div>
+            <div class="border-t border-paper/20 pt-2">
+              <div class="font-serif text-lg leading-none">${item.labelText}</div>
+              <div class="font-mono text-[7px] text-vinylOrange uppercase mt-1">${item.format} &bull; ${item.spec.split('(')[0].trim()}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openProductModal(itemId) {
+      const item = storeCatalog.find(p => p.id === itemId);
+      if (!item) return;
+
+      modalHeaderFormat.textContent = item.format;
+      modalHeaderRetailer.textContent = item.retailer;
+
+      const tl = modalTracklists[item.albumKey];
+      const isVinyl = item.format === '12" LP' || item.format === '7" Single';
+      const sideATitle = isVinyl ? tl.sideALabel : "Full Tracklist (Part 1)";
+      const sideBTitle = isVinyl ? tl.sideBLabel : "Full Tracklist (Part 2)";
+
+      const renderTrackRows = (tracks) => tracks.map(t => `
+        <button
+          type="button"
+          onclick="playFromModal('${item.albumKey}', ${t.catalogIndex})"
+          class="w-full py-2 px-2.5 flex items-center justify-between gap-3 text-left border-b border-borderLine/70 hover:bg-paperDark/70 transition-colors group"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="font-mono text-[10px] text-inkMuted w-5 shrink-0">${t.num}</span>
+            <span class="font-serif text-sm text-ink truncate group-hover:text-amberWarm transition-colors">${t.title}</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0 font-mono text-[10px] text-inkMuted">
+            <span>${t.len}</span>
+            <span class="text-amberWarm uppercase tracking-wider">Play</span>
+          </div>
+        </button>
+      `).join("");
+
+      const bonusRowHtml = item.bonusTrack
+        ? `
+          <div class="mt-3 p-3 border border-amberWarm/50 bg-amberWarm/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[9px] uppercase tracking-wider text-amberWarm font-semibold">Retailer Exclusive Bonus</div>
+              <div class="font-serif text-sm text-ink">${item.bonusTrack.title}</div>
+            </div>
+            <span class="font-mono text-[10px] text-inkMuted shrink-0">${item.bonusTrack.len}</span>
+          </div>
+        `
+        : "";
+
+      productModalBody.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <!-- Left: Large Interactive Vinyl/CD/Cassette Preview -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-full bg-paperDark/55 border border-borderLine py-8 px-4 flex items-center justify-center overflow-hidden">
+              ${renderLargeProductGraphic(item)}
+            </div>
+            <p class="font-mono text-[10px] text-inkMuted mt-2.5 text-center">Hover sleeve to slide out ${item.format}</p>
+
+            <!-- Action Box -->
+            <div class="w-full mt-5 p-4 border border-borderLine bg-paperDark/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xl font-semibold text-ink">$${item.price.toFixed(2)}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border ${getStatusBadgeClass(item.status)}">${item.stockText}</span>
+              </div>
+              <p class="font-mono text-[10px] text-inkMuted leading-relaxed">${item.restockNote}</p>
+              ${
+                item.inStock
+                  ? `<button type="button" onclick="addToBag(${item.id}); closeProductModal();" class="w-full font-mono text-xs uppercase tracking-wider bg-ink text-paper py-3 hover:bg-amberWarm transition-colors">Add to Bag &mdash; $${item.price.toFixed(2)}</button>`
+                  : `<button type="button" onclick="joinWaitlist('${item.title.replace(/'/g, "\\'")}')" class="w-full font-mono text-xs uppercase tracking-wider border border-ink text-ink py-3 hover:bg-ink hover:text-paper transition-colors">Join Restock Waitlist</button>`
+              }
+            </div>
+          </div>
+
+          <!-- Right: Metadata, What's Inside the Sleeve & Tracklist -->
+          <div class="md:col-span-7 space-y-6">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-amberWarm mb-1">${item.project} &bull; ${item.edition}</p>
+              <h2 id="modal-product-title" class="font-serif text-2xl sm:text-3xl font-medium leading-tight text-ink">${item.variantName}</h2>
+            </div>
+
+            <!-- Release Metadata Grid -->
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 border-y border-borderLine py-4 font-mono text-[11px]">
+              <div><span class="text-inkMuted block text-[9px] uppercase">Format</span><span class="text-ink">${item.format}</span></div>
+              <div><span class="text-inkMuted block text-[9px] uppercase">Colorway</span><span class="text-ink">${item.spec}</span></div>
+              <div><span class="text-inkMuted block text-[9px] uppercase">Cover</span><span class="text-ink">${item.cover}</span></div>
+              <div><span class="text-inkMuted block text-[9px] uppercase">Release Date</span><span class="text-ink">${item.releaseDate}</span></div>
+              <div><span class="text-inkMuted block text-[9px] uppercase">Pressing Run</span><span class="text-ink">${item.pressingRun}</span></div>
+              <div><span class="text-inkMuted block text-[9px] uppercase">Retailer</span><span class="text-ink">${item.retailer}</span></div>
+            </div>
+
+            <!-- What's Inside the Sleeve -->
+            <div>
+              <h3 class="font-mono text-[11px] uppercase tracking-wider text-ink font-semibold mb-3">What’s Inside the Sleeve</h3>
+              <ul class="space-y-2 font-mono text-xs text-inkMuted">
+                ${item.extrasList.map(line => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-amberWarm mt-0.5">&bull;</span>
+                    <span class="leading-relaxed">${line}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+
+            <!-- Full Side A / Side B Tracklist -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-mono text-[11px] uppercase tracking-wider text-ink font-semibold">Tracklist &amp; Audio Previews</h3>
+                <span class="font-mono text-[10px] text-inkMuted">Click any track to play</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="border border-borderLine bg-paper p-2">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-amberWarm px-2 pb-1.5 mb-1 border-b border-borderLine">${sideATitle}</div>
+                  ${renderTrackRows(tl.sideA)}
+                </div>
+                <div class="border border-borderLine bg-paper p-2">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-amberWarm px-2 pb-1.5 mb-1 border-b border-borderLine">${sideBTitle}</div>
+                  ${renderTrackRows(tl.sideB)}
+                </div>
+              </div>
+              ${bonusRowHtml}
+              ${tl.note ? `<p class="font-mono text-[10px] text-inkMuted mt-2 italic">${tl.note}</p>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      productModalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      productModalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target === productModalBackdrop) {
+        closeProductModal();
+      }
+    }
+
+    function playFromModal(albumKey, catalogIndex) {
+      activeAlbumKey = albumKey;
+      playPreviewByIndex(catalogIndex);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && productModalBackdrop.classList.contains("open")) {
+        closeProductModal();
+      }
+    });
+
+    // =========================================================================
+    // 5. BAG DRAWER LOGIC
+    // =========================================================================
+    const bagDrawer = document.getElementById("bag-drawer");
+    const bagBackdrop = document.getElementById("bag-backdrop");
+    const bagItemsContainer = document.getElementById("bag-items-container");
+    const bagSubtotalEl = document.getElementById("bag-subtotal");
+    const headerBagBadge = document.getElementById("header-bag-badge");
+    const drawerCountLabel = document.getElementById("drawer-count-label");
+    let bag = [];
+
+    document.getElementById("open-bag-btn").addEventListener("click", openBag);
+
+    function openBag() {
+      bagBackdrop.classList.remove("hidden");
+      bagDrawer.classList.add("open");
+    }
+
+    function closeBag() {
+      bagDrawer.classList.remove("open");
+      bagBackdrop.classList.add("hidden");
+    }
+
+    function addToBag(itemId) {
+      const item = storeCatalog.find(p => p.id === itemId);
+      if (!item || !item.inStock) return;
+      const existing = bag.find(entry => entry.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ ...item, qty: 1 });
+      }
+      updateBagUI();
+      showToast(`Added "${item.variantName}" to bag.`);
+    }
+
+    function updateBagQty(itemId, delta) {
+      const idx = bag.findIndex(entry => entry.id === itemId);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const totalCount = bag.reduce((sum, entry) => sum + entry.qty, 0);
+      const subtotal = bag.reduce((sum, entry) => sum + entry.price * entry.qty, 0);
+      headerBagBadge.textContent = totalCount;
+      drawerCountLabel.textContent = `(${totalCount})`;
+      bagSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+      if (bag.length === 0) {
+        bagItemsContainer.innerHTML = `<p class="font-mono text-xs text-inkMuted py-8 text-center">Your bag is currently empty.</p>`;
+        return;
+      }
+
+      bagItemsContainer.innerHTML = bag.map(entry => `
+        <div class="border-b border-borderLine pb-4 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-serif text-sm text-ink font-medium leading-snug">${entry.variantName}</div>
+            <div class="font-mono text-[10px] text-inkMuted mt-0.5">${entry.project} &bull; ${entry.format}</div>
+            <div class="font-mono text-xs text-ink mt-1.5">$${(entry.price * entry.qty).toFixed(2)}</div>
+          </div>
+          <div class="flex items-center border border-borderLine shrink-0">
+            <button type="button" onclick="updateBagQty(${entry.id}, -1)" class="px-2 py-1 font-mono text-xs hover:bg-paperDark">&minus;</button>
+            <span class="px-2.5 py-1 font-mono text-xs">${entry.qty}</span>
+            <button type="button" onclick="updateBagQty(${entry.id}, 1)" class="px-2 py-1 font-mono text-xs hover:bg-paperDark">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleCheckout() {
+      if (bag.length === 0) {
+        showToast("Your bag is empty.");
+        return;
+      }
+      showToast("Demo webstore — checkout is disabled.");
+    }
+
+    function joinWaitlist(title) {
+      showToast(`Waitlist alert saved for "${title}".`);
+    }
+
+    // =========================================================================
+    // 6. DISCOGRAPHY & AUDIO PREVIEW BAR
+    // =========================================================================
+    const discographyData = {
+      ettad: {
+        title: "Every Town There's a Darling (2025 LP — 41:51)",
+        sub: "Produced by Liam Holloway • Columbia Records",
+        tracks: modalTracklists.ettad.sideA.concat(modalTracklists.ettad.sideB)
+      },
+      jude: {
+        title: "Jude (2022 LP — 40:42)",
+        sub: "Produced by Liam Holloway • Columbia Records",
+        tracks: modalTracklists.jude.sideA.concat(modalTracklists.jude.sideB)
+      },
+      "second-guessing": {
+        title: "Second Guessing (2023 EP — 20:35)",
+        sub: "Produced by Liam Holloway • Columbia Records",
+        tracks: [
+          { num: "01", title: "Too Close to Call", len: "3:22", catalogIndex: 0 },
+          { num: "02", title: "Second Guessing", len: "3:40", catalogIndex: 1 },
+          { num: "03", title: "Drive Slow", len: "3:18", catalogIndex: 2 },
+          { num: "04", title: "Overthinker", len: "3:29", catalogIndex: 3 },
+          { num: "05", title: "hush", len: "3:10", catalogIndex: 4 },
+          { num: "06", title: "Last Word", len: "3:36", catalogIndex: 5 }
+        ]
+      },
+      singles: {
+        title: "Non-Album Singles",
+        sub: "Columbia Records / Holloway Management",
+        tracks: [
+          { num: "01", title: "Keep It Together (2021)", len: "3:14", catalogIndex: 0 },
+          { num: "02", title: "Mistletoe & Overtime (2024)", len: "3:22", catalogIndex: 1 }
+        ]
+      }
+    };
+
+    let activeAlbumKey = "ettad";
+    let currentTrackIdx = 0;
+    const previewBar = document.getElementById("preview-bar");
+    const previewTitle = document.getElementById("preview-title");
+    const previewMeta = document.getElementById("preview-meta");
+    const previewDuration = document.getElementById("preview-duration");
+    const previewToggle = document.getElementById("preview-toggle");
+    const heroVinylDisc = document.getElementById("hero-vinyl-disc");
+    let isPlaying = false;
+
+    function renderAlbum(key) {
+      activeAlbumKey = key;
+      const data = discographyData[key];
+      document.getElementById("album-meta-title").textContent = data.title;
+      document.getElementById("album-meta-sub").textContent = data.sub;
+      document.getElementById("tracklist-container").innerHTML = data.tracks.map((t, i) => `
+        <div class="border-b border-borderLine px-3 py-3 flex items-center justify-between gap-3 hover:bg-paperDark/45 transition-colors cursor-pointer" onclick="playPreviewByIndex(${i})">
+          <div class="flex items-center gap-4 min-w-0">
+            <span class="font-mono text-xs text-inkMuted w-6">${t.num}</span>
+            <span class="font-serif text-base text-ink truncate">${t.title}</span>
+          </div>
+          <div class="flex items-center gap-4 shrink-0 font-mono text-xs text-inkMuted">
+            <span>${t.len}</span>
+            <span class="text-amberWarm uppercase tracking-wider text-[10px]">Play</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("bg-ink", "text-paper", "border-ink");
+          b.classList.add("border-borderLine", "text-inkMuted");
+        });
+        btn.classList.add("bg-ink", "text-paper", "border-ink");
+        btn.classList.remove("border-borderLine", "text-inkMuted");
+        renderAlbum(btn.dataset.tab);
+      });
+    });
+
+    function playPreviewByIndex(idx) {
+      const album = discographyData[activeAlbumKey] || discographyData.ettad;
+      const safeIdx = Math.max(0, Math.min(idx, album.tracks.length - 1));
+      currentTrackIdx = safeIdx;
+      const track = album.tracks[safeIdx];
+      previewTitle.textContent = track.title;
+      previewMeta.textContent = album.title.split(" (")[0];
+      previewDuration.textContent = track.len;
+      previewBar.classList.remove("hidden");
+      isPlaying = true;
+      previewToggle.textContent = "||";
+      if (heroVinylDisc) heroVinylDisc.classList.add("vinyl-spinning");
+    }
+
+    previewToggle.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      previewToggle.textContent = isPlaying ? "||" : "▶";
+      if (heroVinylDisc) heroVinylDisc.classList.toggle("vinyl-spinning", isPlaying);
+    });
+
+    function closePreview() {
+      isPlaying = false;
+      if (heroVinylDisc) heroVinylDisc.classList.remove("vinyl-spinning");
+      previewBar.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 7. TOUR DATES RENDERING
+    // =========================================================================
+    const tourList = document.getElementById("tour-list");
+    const tourBanner = document.getElementById("tour-banner");
+    const tourEuBtn = document.getElementById("tour-eu-btn");
+    const tourNaBtn = document.getElementById("tour-na-btn");
+
+    function renderTour(region) {
+      const data = tourData[region];
+      tourBanner.innerHTML = `<span>${data.bannerLeft}</span><span class="text-ink">${data.bannerRight}</span>`;
+      tourList.innerHTML = data.dates.map(d => {
+        let badgeStyle = "border-borderLine text-inkMuted";
+        if (d.status === "Sold Out") badgeStyle = "border-amberWarm/60 text-amberWarm bg-amberWarm/5";
+        if (d.status === "Low Tickets") badgeStyle = "border-ink text-ink bg-paperDark";
+        return `
+          <div class="border-b border-borderLine px-2 sm:px-4 py-4 grid grid-cols-12 items-center gap-2 hover:bg-paperDark/45 transition-colors">
+            <div class="col-span-4 sm:col-span-3 font-mono text-xs sm:text-sm font-medium text-ink">${d.date}</div>
+            <div class="col-span-8 sm:col-span-3 font-serif text-base sm:text-lg text-ink">${d.city}</div>
+            <div class="col-span-7 sm:col-span-4 font-mono text-xs text-inkMuted">${d.venue}</div>
+            <div class="col-span-5 sm:col-span-2 text-right">
+              <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-1 border ${badgeStyle}">
+                ${d.status}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    tourEuBtn.addEventListener("click", () => {
+      tourEuBtn.classList.add("bg-ink", "text-paper", "border-ink");
+      tourEuBtn.classList.remove("border-borderLine", "text-inkMuted");
+      tourNaBtn.classList.remove("bg-ink", "text-paper", "border-ink");
+      tourNaBtn.classList.add("border-borderLine", "text-inkMuted");
+      renderTour("eu");
+    });
+
+    tourNaBtn.addEventListener("click", () => {
+      tourNaBtn.classList.add("bg-ink", "text-paper", "border-ink");
+      tourNaBtn.classList.remove("border-borderLine", "text-inkMuted");
+      tourEuBtn.classList.remove("bg-ink", "text-paper", "border-ink");
+      tourEuBtn.classList.add("border-borderLine", "text-inkMuted");
+      renderTour("na");
+    });
+
+    // =========================================================================
+    // 8. TOAST, SMS FORM & MOBILE MENU
+    // =========================================================================
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 3000);
+    }
+
+    document.getElementById("sms-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("sms-input");
+      const feedback = document.getElementById("sms-feedback");
+      const val = input.value.trim();
+      if (!val) return;
+      feedback.textContent = `You're on the list (${val}). We'll text before the next vinyl restock.`;
+      feedback.classList.remove("hidden");
+      input.value = "";
+    });
+
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Initialize everything
+    renderStore();
+    updateBagUI();
+    renderAlbum("ettad");
+    renderTour("eu");
+  </script>
+</body>
+</html>
