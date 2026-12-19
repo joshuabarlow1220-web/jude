@@ -156,6 +156,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 font-mono text-xs tracking-wider uppercase text-inkMuted">
+        <a href="#top" class="text-ink font-medium hover:text-amberWarm transition-colors">Home</a>
         <a href="#music" class="hover:text-ink transition-colors">Music</a>
         <a href="#tour" class="hover:text-ink transition-colors">Tour</a>
         <a href="#store" class="hover:text-ink transition-colors">Store</a>
@@ -179,6 +180,7 @@
 
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-borderLine bg-paper px-5 py-4 space-y-3 font-mono text-xs uppercase tracking-wider">
+      <a href="#top" class="block py-1 text-ink font-medium mobile-link">Home</a>
       <a href="#music" class="block py-1 text-inkMuted hover:text-ink mobile-link">Music</a>
       <a href="#tour" class="block py-1 text-inkMuted hover:text-ink mobile-link">Tour</a>
       <a href="#store" class="block py-1 text-inkMuted hover:text-ink mobile-link">Store (16)</a>
@@ -189,69 +191,35 @@
 
   <main id="top" class="paper-grain">
 
-    <!-- Hero Section (No Stats Strip) -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-24 sm:pb-28 border-b border-borderLine">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        <!-- Hero Copy -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-inkMuted border border-borderLine bg-paperDark/60 px-3 py-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amberWarm"></span>
-            AUSTIN, TX &bull; COLUMBIA RECORDS / HOLLOWAY MANAGEMENT
-          </div>
-
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.35rem] leading-[1.03] tracking-[-0.02em] text-ink font-medium">
-            Every Town<br />
-            <span class="italic font-normal text-ink/90">There’s a Darling</span>
-          </h1>
-
-          <p class="font-mono text-sm sm:text-[15px] leading-relaxed text-inkMuted max-w-xl">
-            The sophomore album. Out now via Columbia Records. Produced by Liam Holloway.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#music" class="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs uppercase tracking-wider px-5 py-3.5 hover:bg-amberWarm transition-colors">
-              <span>Listen Now</span>
-              <span aria-hidden="true">&darr;</span>
-            </a>
-            <a href="#store" class="inline-flex items-center gap-2 border border-ink text-ink font-mono text-xs uppercase tracking-wider px-5 py-3.5 hover:bg-paperDark transition-colors">
-              <span>Shop All 16 Variants</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
+    <!-- Home Section: A Letter from Jude -->
+    <section class="max-w-3xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-28 sm:pb-32 border-b border-borderLine">
+      <div class="border border-borderLine bg-paperDark/45 px-7 py-10 sm:px-14 sm:py-16 shadow-sm">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-inkMuted mb-8 pb-4 border-b border-borderLine flex flex-wrap items-center justify-between gap-2">
+          <span>Austin, Texas</span>
+          <span>2026</span>
         </div>
 
-        <!-- Hero Spinning Vinyl Showcase -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="vinyl-wrap relative w-[290px] sm:w-[340px] h-[270px] sm:h-[310px] flex items-center cursor-pointer" onclick="playPreviewByIndex(10)" title="Click to preview Every Town There's a Darling">
-            <!-- Translucent Light-Orange LP peeking out -->
-            <div id="hero-vinyl-disc" class="vinyl-disc absolute right-0 sm:right-2 w-[235px] sm:w-[270px] h-[235px] sm:h-[270px] rounded-full translate-x-6 sm:translate-x-8 flex items-center justify-center">
-              <div class="text-[8px] font-mono uppercase tracking-[0.2em] text-ink/70 -translate-y-7 select-none">SIDE A</div>
-            </div>
+        <div class="font-serif text-lg sm:text-[1.22rem] leading-[1.78] text-ink/95 space-y-6">
+          <p>Hey y’all,</p>
 
-            <!-- Grainy Charcoal/Cream Sleeve -->
-            <div class="sleeve-texture relative z-10 w-[235px] sm:w-[270px] h-[235px] sm:h-[270px] p-5 flex flex-col justify-between text-paper border border-ink/40">
-              <div class="flex items-start justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/70">COLUMBIA / 2025</span>
-                <span class="font-mono text-[10px] px-1.5 py-0.5 border border-vinylOrange/70 text-vinylOrange">LP2</span>
-              </div>
+          <p>
+            I’m not great at keeping up with posting online, so I figured I’d just leave a note right here at the front of the site instead of a big banner or a countdown clock.
+          </p>
 
-              <!-- Minimal DMV-style portrait silhouette frame -->
-              <div class="my-auto flex flex-col items-center">
-                <div class="w-24 h-28 bg-paperDark/90 border border-paper/20 flex flex-col items-center justify-end overflow-hidden shadow-inner relative">
-                  <div class="w-9 h-10 rounded-full bg-ink/85 mb-1"></div>
-                  <div class="w-16 h-10 rounded-t-2xl bg-ink/85"></div>
-                  <span class="absolute top-1.5 left-1.5 font-mono text-[7px] text-ink/60 tracking-widest">TX-0815</span>
-                </div>
-              </div>
+          <p>
+            Thank you for listening to <em>Every Town There’s a Darling</em> and for showing up to those rooms this past fall. Getting to play these songs with my brother and the band—under a couple warm lights, ending on time, looking out at people who actually know the words—is still the best part of all of this.
+          </p>
 
-              <div class="border-t border-paper/20 pt-2.5 flex items-end justify-between">
-                <div>
-                  <div class="font-serif text-lg leading-none tracking-tight">ETTaD</div>
-                  <div class="font-mono text-[9px] uppercase tracking-wider text-paper/65 mt-1">12 TRACKS &bull; OUT NOW</div>
-                </div>
-                <span class="font-mono text-[9px] text-vinylOrange uppercase tracking-wider">Click to Play</span>
-              </div>
-            </div>
+          <p>
+            We’re headed across the water in April for Dublin, London, Paris, and Amsterdam. No VIP packages, face value only, just the band and the songs. Everything else—the music, the tour dates, the records—is right down the page whenever you want to look.
+          </p>
+
+          <p>
+            Take care of yourselves. See you soon.
+          </p>
+
+          <div class="pt-4">
+            <p class="italic text-2xl sm:text-3xl text-ink font-normal">&mdash; Jude</p>
           </div>
         </div>
       </div>
