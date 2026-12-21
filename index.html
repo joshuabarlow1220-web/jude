@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -244,6 +244,32 @@
   </style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased selection:bg-vinylOrange/25 selection:text-ink">
+
+  <!-- Full-Screen Maintenance Overlay (Hidden while live; shown when SITE_MAINTENANCE_MODE = true) -->
+  <div id="maintenance-overlay" class="fixed inset-0 z-[100] hidden bg-paper text-ink flex-col items-center justify-center px-6 py-12 text-center paper-grain">
+    <div class="max-w-lg w-full border-2 border-ink bg-paperDark/85 p-8 sm:p-12 shadow-[8px_8px_0px_#0B1120] space-y-6">
+      <div class="flex justify-center">
+        <svg viewBox="0 0 40 40" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="#17223B" stroke="#E08A44" stroke-width="2" />
+          <circle cx="20" cy="20" r="13.5" fill="#0F172A" stroke="#F1EFEA" stroke-width="1.2" stroke-opacity="0.7" />
+          <circle cx="20" cy="20" r="10.2" stroke="#E86A2C" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="3 2" />
+          <circle cx="20" cy="20" r="6" fill="#E86A2C" />
+          <text x="20" y="22.8" text-anchor="middle" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="6.8" font-weight="700" letter-spacing="-0.4">JH</text>
+          <path d="M31.5 6.5L32.4 8.6L34.5 9.5L32.4 10.4L31.5 12.5L30.6 10.4L28.5 9.5L30.6 8.6L31.5 6.5Z" fill="#E08A44" />
+        </svg>
+      </div>
+      <div class="space-y-2">
+        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-amberWarm">Austin, Texas &bull; Site Update</p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink">We’ll be right back.</h1>
+      </div>
+      <p class="font-mono text-xs text-inkMuted leading-relaxed">
+        The site is temporarily closed to the public while we update things behind the scenes. Check back soon.
+      </p>
+      <div class="pt-2 border-t border-borderLine font-mono text-[10px] uppercase tracking-[0.16em] text-inkMuted">
+        Jude Holloway &bull; Holloway Management / Columbia
+      </div>
+    </div>
+  </div>
 
   <!-- Sold Out Marquee Banner (Bold Alt-Pop-Rock Ticker) -->
   <div class="bg-ink text-paper border-b border-ink overflow-hidden py-2.5 font-mono text-[11px] uppercase tracking-[0.16em]">
@@ -973,6 +999,21 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 0. SITE AVAILABILITY / MAINTENANCE MODE TOGGLE
+    // Keep false while live. Set to true while updating to hide site from public.
+    // =========================================================================
+    const SITE_MAINTENANCE_MODE = true;
+
+    if (SITE_MAINTENANCE_MODE) {
+      const maintOverlay = document.getElementById("maintenance-overlay");
+      if (maintOverlay) {
+        maintOverlay.classList.remove("hidden");
+        maintOverlay.classList.add("flex");
+      }
+      document.body.style.overflow = "hidden";
+    }
+
     // =========================================================================
     // 1. MAIN VINYLS STORE CATALOG
     // =========================================================================
