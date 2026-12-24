@@ -1,1281 +1,692 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jude Holloway — Official Website & Store</title>
-  <!-- Tailwind CSS -->
+  <title>JUDE HOLLOWAY — Orange Is Also a Fruit (Arcade Store)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonts: Inter + Playfair Display (for cursive JH monogram & editorial accents) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #0b1120;
-      --bg-card: #111827;
-      --accent-amber: #f59e0b;
-      --accent-cream: #f8f5ef;
+      --bg-dark: #140f1a;
+      --panel: #21172a;
+      --orange: #ff6b1a;
+      --amber: #ffb703;
+      --cream: #fff3d6;
+      --mint: #4ade80;
+      --sky: #60a5fa;
+      --pixel-border: #0a070d;
     }
+
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--accent-cream);
+      font-family: 'VT323', monospace;
+      background-color: var(--bg-dark);
+      color: var(--cream);
       overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(255, 107, 26, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 183, 3, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
     }
-    .font-serif-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
+
+    .font-pixel { font-family: 'Press Start 2P', monospace; }
+
+    /* Subtle CRT scanline overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.09) 0px,
+        rgba(0, 0, 0, 0.09) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 60;
     }
-    .monogram-jh {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      letter-spacing: -0.06em;
+
+    .pixel-box {
+      border: 4px solid var(--cream);
+      box-shadow: 0 0 0 4px var(--pixel-border), 6px 6px 0 4px rgba(0, 0, 0, 0.55);
+      background: var(--panel);
     }
-    /* Scrolling Top Marquee */
+
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      border: 3px solid var(--pixel-border);
+      box-shadow: 0 4px 0 var(--pixel-border);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--pixel-border);
+    }
+
+    .filter-pill.active {
+      background-color: var(--orange);
+      color: var(--pixel-border);
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    .blink { animation: blink 1.1s steps(1, end) infinite; }
+
     @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
+      0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .animate-marquee {
+    .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-    }
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-    /* Swaying Porch String Lights */
-    @keyframes swayGarland {
-      0%, 100% { transform: rotate(-1.2deg) translateY(0); }
-      50% { transform: rotate(1.2deg) translateY(2px); }
-    }
-    .animate-sway {
-      transform-origin: top center;
-      animation: swayGarland 6.5s ease-in-out infinite;
-    }
-    /* Ambient Light Dust */
-    @keyframes floatDust {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
-      50% { transform: translateY(-14px) translateX(8px); opacity: 0.65; }
-    }
-    .dust-particle {
-      animation: floatDust 7s ease-in-out infinite;
-    }
-    /* Letter Reveal */
-    @keyframes letterReveal {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-letter {
-      animation: letterReveal 0.8s ease-out forwards;
-    }
-    /* Hide scrollbar for swipeable carousel */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Toast Notification */
-    #toastBox {
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    /* Realistic Vinyl Sleeve + Slide-Out Wax */
-    .vinyl-card:hover .vinyl-disc {
-      transform: translateX(34%) rotate(28deg);
-    }
-    .vinyl-disc {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      background-image: repeating-radial-gradient(
-        circle at center,
-        rgba(255,255,255,0.06) 0px,
-        rgba(255,255,255,0.06) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-    }
-    /* Subtle 35mm film grain overlay */
-    .film-grain {
-      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
-      background-size: 3px 3px;
-    }
-    /* Realistic shrinkwrap sheen over vinyl sleeves */
-    .sleeve-sheen {
-      background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 38%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.08) 100%);
-    }
-    /* Progress scrubber styling */
-    input[type="range"].player-scrub {
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(255,255,255,0.16);
-      height: 3px;
-      border-radius: 999px;
-    }
-    input[type="range"].player-scrub::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #fbbf24;
-      cursor: pointer;
+      animation: marqueeScroll 24s linear infinite;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body class="pb-24">
 
-  <!-- =========================================================================
-       MAINTENANCE OVERLAY (Shown only when SITE_MAINTENANCE_MODE = true)
-       ========================================================================= -->
-  <div id="maintenanceOverlay" class="hidden fixed inset-0 z-[100] bg-[#070b14] flex flex-col items-center justify-center px-6 text-center">
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-      <div class="dust-particle absolute top-1/4 left-1/4 w-2 h-2 rounded-full bg-amber-300/40 blur-[1px]"></div>
-      <div class="dust-particle absolute top-1/3 right-1/4 w-3 h-3 rounded-full bg-amber-400/25 blur-[2px]" style="animation-delay: 2s;"></div>
-      <div class="dust-particle absolute bottom-1/3 left-1/3 w-1.5 h-1.5 rounded-full bg-amber-200/35 blur-[1px]" style="animation-delay: 4s;"></div>
-    </div>
-    <div class="relative max-w-md w-full bg-slate-900/60 border border-amber-200/15 rounded-3xl p-8 sm:p-10 shadow-2xl backdrop-blur-md">
-      <div class="mx-auto mb-5 w-16 h-16 rounded-full border border-amber-400/40 bg-amber-500/10 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.2)]">
-        <span class="monogram-jh text-3xl text-amber-300 pr-1">JH</span>
+  <!-- Top Arcade Ticker -->
+  <div class="bg-[#ff6b1a] text-[#0a070d] font-pixel text-[9px] sm:text-[10px] py-2 overflow-hidden border-b-4 border-[#0a070d]">
+    <div class="marquee-track">
+      <div class="flex items-center gap-8 pr-8">
+        <span>★ LEVEL 3: ORANGE IS ALSO A FRUIT — OUT APR 9, 2027</span>
+        <span>•</span>
+        <span>12 PHYSICAL VARIANTS UNLOCKED</span>
+        <span>•</span>
+        <span>NO VIP • FACE VALUE ONLY</span>
+        <span>•</span>
       </div>
-      <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300/80 mb-2">Austin, Texas • Jude Holloway</p>
-      <h1 class="font-serif-editorial text-3xl sm:text-4xl text-white mb-3">We’ll be right back.</h1>
-      <p class="text-sm text-slate-300/85 leading-relaxed mb-7">
-        We’re making a few quiet updates behind the scenes to the webstore and archive. Pull up a chair—we’ll unlock the porch doors shortly.
-      </p>
-      <button onclick="enableAdminPreview()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs uppercase tracking-widest transition">
-        Admin Preview (Keep Public Locked)
-      </button>
+      <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <span>★ LEVEL 3: ORANGE IS ALSO A FRUIT — OUT APR 9, 2027</span>
+        <span>•</span>
+        <span>12 PHYSICAL VARIANTS UNLOCKED</span>
+        <span>•</span>
+        <span>NO VIP • FACE VALUE ONLY</span>
+        <span>•</span>
+      </div>
     </div>
   </div>
 
-  <!-- Floating Re-Lock Pill (Only shown during Admin Preview) -->
-  <button id="relockBtn" onclick="relockSite()" class="hidden fixed bottom-5 left-5 z-[90] px-4 py-2 rounded-full bg-amber-500 text-slate-950 font-semibold text-xs uppercase tracking-wider shadow-xl hover:bg-amber-400 transition">
-    Re-Lock View
-  </button>
-
-  <!-- =========================================================================
-       TOP SCROLLING MARQUEE
-       ========================================================================= -->
-  <div class="bg-amber-500 text-slate-950 py-2 overflow-hidden text-xs font-semibold tracking-widest uppercase border-b border-amber-600/40">
-    <div class="animate-marquee gap-12 whitespace-nowrap">
-      <span>• Jude (2022–2026) 4th Anniversary Vinyl Editions Now Live</span>
-      <span>• Second Guessing EP — Pressed on Vinyl for the Very First Time</span>
-      <span>• Every Town There’s a Darling — Standard Black LP Restocked</span>
-      <span>• Shipping Worldwide from Austin, TX</span>
-      <span>• Jude (2022–2026) 4th Anniversary Vinyl Editions Now Live</span>
-      <span>• Second Guessing EP — Pressed on Vinyl for the Very First Time</span>
-      <span>• Every Town There’s a Darling — Standard Black LP Restocked</span>
-      <span>• Shipping Worldwide from Austin, TX</span>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       STICKY HEADER
-       ========================================================================= -->
-  <header class="sticky top-0 z-50 bg-[#0b1120]/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full border border-amber-400/40 bg-amber-500/10 flex items-center justify-center group-hover:border-amber-300 transition">
-          <span class="monogram-jh text-xl text-amber-300 pr-0.5">JH</span>
-        </div>
-        <div class="leading-tight">
-          <span class="block text-sm font-semibold tracking-wide text-white">Jude Holloway</span>
-          <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400">Austin, TX</span>
-        </div>
+  <!-- RPG HUD Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#140f1a]/95 backdrop-blur-sm border-b-4 border-[#0a070d]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="font-pixel text-[11px] sm:text-sm text-[#ffb703] tracking-tight flex items-center gap-2">
+        <span class="inline-block w-3 h-3 bg-[#ff6b1a] border-2 border-[#fff3d6]"></span>
+        JUDE_HOLLOWAY
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-widest text-slate-300">
-        <a href="#home" class="hover:text-amber-300 transition">Home</a>
-        <a href="#anniversary" class="text-amber-300 hover:text-amber-200 transition font-semibold">Anniversary</a>
-        <a href="#store" class="hover:text-amber-300 transition">Store</a>
-        <a href="#merch" class="hover:text-amber-300 transition">Merch</a>
-        <a href="#tour" class="hover:text-amber-300 transition">Tour</a>
-        <a href="#pictures" class="hover:text-amber-300 transition">Pictures</a>
-        <a href="#updates" class="hover:text-amber-300 transition">Updates</a>
+      <nav class="hidden md:flex items-center gap-6 font-pixel text-[9px] text-[#fff3d6]">
+        <a href="#arcade" class="hover:text-[#ffb703]">PLAY</a>
+        <a href="#music" class="hover:text-[#ffb703]">OST</a>
+        <a href="#store" class="hover:text-[#ffb703]">SHOP(12)</a>
+        <a href="#tour" class="hover:text-[#ffb703]">STAGES</a>
+        <a href="#updates" class="hover:text-[#ffb703]">SAVE</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openListenModal()" class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full border border-amber-400/40 text-amber-200 hover:bg-amber-500/15 text-xs font-medium tracking-wider uppercase transition">
-          Listen Now
-        </button>
-        <button onclick="toggleBag(true)" class="relative px-3.5 py-1.5 rounded-full bg-white text-slate-950 hover:bg-amber-100 text-xs font-semibold tracking-wider uppercase transition flex items-center gap-1.5">
-          <span>Bag</span>
-          <span id="bagCountBadge" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-bold">0</span>
-        </button>
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:bg-white/5" aria-label="Toggle Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenu" class="hidden md:hidden bg-[#0f172a] border-b border-white/10 px-6 py-4 space-y-3 text-xs uppercase tracking-widest">
-      <a href="#home" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-300 py-1">Home</a>
-      <a href="#anniversary" onclick="toggleMobileMenu()" class="block text-amber-300 font-semibold py-1">Anniversary</a>
-      <a href="#store" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-300 py-1">Store</a>
-      <a href="#merch" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-300 py-1">Merch</a>
-      <a href="#tour" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-300 py-1">Tour</a>
-      <a href="#pictures" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-300 py-1">Pictures</a>
-      <a href="#updates" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-300 py-1">Updates</a>
-      <button onclick="toggleMobileMenu(); openListenModal();" class="w-full mt-2 py-2 rounded-full border border-amber-400/40 text-amber-200">Listen Now</button>
+      <button id="openBagBtn" class="pixel-btn bg-[#ffb703] text-[#0a070d] text-[9px] sm:text-[10px] px-3 sm:px-4 py-2 flex items-center gap-2 hover:bg-[#fff3d6]">
+        <span>INV</span>
+        <span id="bagBadge" class="bg-[#0a070d] text-[#ffb703] px-1.5 py-0.5">0</span>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1">
-    <section id="home" class="relative overflow-hidden pt-8 pb-20 px-4 sm:px-6 border-b border-white/10">
-      <div class="pointer-events-none max-w-5xl mx-auto mb-6 animate-sway">
-        <svg viewBox="0 0 1000 70" class="w-full h-12 sm:h-16 overflow-visible">
-          <path d="M 0 12 Q 250 58 500 22 T 1000 18" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
-          <g fill="#fbbf24">
-            <circle cx="100" cy="30" r="4.5" opacity="0.9"/><circle cx="100" cy="30" r="14" opacity="0.16"/>
-            <circle cx="240" cy="41" r="4.5" opacity="0.9"/><circle cx="240" cy="41" r="14" opacity="0.16"/>
-            <circle cx="380" cy="36" r="4.5" opacity="0.9"/><circle cx="380" cy="36" r="14" opacity="0.16"/>
-            <circle cx="520" cy="20" r="4.5" opacity="0.9"/><circle cx="520" cy="20" r="14" opacity="0.16"/>
-            <circle cx="660" cy="8" r="4.5" opacity="0.9"/><circle cx="660" cy="8" r="14" opacity="0.16"/>
-            <circle cx="800" cy="10" r="4.5" opacity="0.9"/><circle cx="800" cy="10" r="14" opacity="0.16"/>
-            <circle cx="920" cy="16" r="4.5" opacity="0.9"/><circle cx="920" cy="16" r="14" opacity="0.16"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="max-w-3xl mx-auto relative animate-letter">
-        <svg class="hidden md:block absolute -left-20 bottom-12 w-16 h-24 text-amber-300/40" viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="30" cy="18" r="9"/>
-          <path d="M30 27 L30 62 M30 38 L12 52 M30 38 L48 32 M30 62 L18 90 M30 62 L44 90"/>
-        </svg>
-        <svg class="hidden md:block absolute -right-20 top-16 w-16 h-24 text-amber-300/40" viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="30" cy="18" r="9"/>
-          <path d="M30 27 L30 62 M30 38 L12 30 M30 38 L50 50 M30 62 L18 90 M30 62 L42 90"/>
-        </svg>
-
-        <div class="bg-[#131c31]/90 border border-amber-200/15 rounded-3xl p-7 sm:p-11 shadow-2xl relative">
-          <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-full border border-amber-400/40 bg-amber-500/10 flex items-center justify-center">
-                <span class="monogram-jh text-xl text-amber-300 pr-0.5">JH</span>
-              </div>
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                  Austin, Texas
-                </p>
-                <p class="text-xs text-slate-400">June 10, 2026</p>
-              </div>
-            </div>
-            <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 border border-white/15 px-3 py-1 rounded-full">A Note From Home</span>
-          </div>
-
-          <h2 class="font-serif-editorial text-2xl sm:text-3xl text-white mb-5">Four years of porches, tape hiss, and you.</h2>
-          <div class="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <p>Hey friends,</p>
-            <p>It’s strange and sweet to sit out here in the June heat and realize it’s been four years since my debut album <em>Jude</em> first left this house. Those songs were written late at night with one mic, an old acoustic, and no real idea if anyone outside our block in Austin would ever hear them.</p>
-            <p>To mark the anniversary, we pressed two special editions of <em>Jude</em>—and for the very first time, <em>Second Guessing</em> EP is finally on vinyl too. We also restocked the standard black LP for <em>Every Town There’s a Darling</em> and put up a small batch of anniversary merch.</p>
-            <p>Thank you for spinning these records, driving with them loud, and letting them live in your summers. Everything inside the store ships straight from Austin.</p>
-          </div>
-          <div class="mt-7 pt-5 border-t border-white/10 flex items-end justify-between">
-            <div>
-              <p class="font-serif-editorial italic text-xl text-amber-200">See you down the road,</p>
-              <p class="text-sm font-semibold text-white mt-1">Jude Holloway</p>
-            </div>
-            <span class="monogram-jh text-3xl text-amber-400/50 pr-1">JH</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="max-w-6xl mx-auto mt-16">
-        <div class="flex items-end justify-between mb-6 px-1">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Discography</p>
-            <h3 class="font-serif-editorial text-2xl sm:text-3xl text-white">The Records</h3>
-          </div>
-          <span class="text-xs text-slate-400 hidden sm:inline">Swipe or scroll →</span>
-        </div>
-
-        <div class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4">
-          <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden hover:border-amber-400/40 transition">
-            <img src="https://placehold.co/600x400/1e293b/f59e0b?text=Every+Town+There's+a+Darling" alt="Every Town There's a Darling" class="w-full h-56 object-cover" />
-            <div class="p-6">
-              <p class="text-[11px] uppercase tracking-widest text-amber-300 mb-1">2025 LP • Austin, TX</p>
-              <h4 class="font-serif-editorial text-xl text-white mb-2">Every Town There’s a Darling</h4>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Built around late-night highway stories, warm barroom pianos, and weathered acoustic guitars—capturing the quiet ache of leaving a town that still feels like home.
-              </p>
-            </div>
-          </article>
-          <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden hover:border-amber-400/40 transition">
-            <img src="https://placehold.co/600x400/0f172a/93c5fd?text=Second+Guessing+EP" alt="Second Guessing EP" class="w-full h-56 object-cover" />
-            <div class="p-6">
-              <p class="text-[11px] uppercase tracking-widest text-sky-300 mb-1">2023 EP • First Time on Vinyl</p>
-              <h4 class="font-serif-editorial text-xl text-white mb-2">Second Guessing</h4>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Recorded live to tape at Arlyn Studios with Liam Holloway, this six-song bridge between records leans into hushed harmonies, porch-lit honesty, and unhurried takes.
-              </p>
-            </div>
-          </article>
-          <article class="snap-start shrink-0 w-[85vw] sm:w-[360px] bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden hover:border-amber-400/40 transition">
-            <img src="https://placehold.co/600x400/18181b/fcd34d?text=Jude+(2022+Debut)" alt="Jude Debut Album" class="w-full h-56 object-cover" />
-            <div class="p-6">
-              <p class="text-[11px] uppercase tracking-widest text-amber-200 mb-1">2022 Debut LP • 4th Anniversary</p>
-              <h4 class="font-serif-editorial text-xl text-white mb-2">Jude</h4>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Where it all started: a stripped-back, monochrome portrait of early twenties doubt, kitchen-table demos, and songs written strictly for the feeling of getting them out.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="anniversary" class="py-20 px-4 sm:px-6 bg-gradient-to-b from-[#0e172a] via-[#111c33] to-[#0b1120] border-b border-white/10">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] uppercase tracking-[0.22em] mb-4">
-            June 2026 • 4th Anniversary Showcase
-          </span>
-          <h2 class="font-serif-editorial text-3xl sm:text-5xl text-white mb-4">Jude (2022–2026)</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Celebrating four years of Jude’s debut album with two commemorative 12" LP pressings—joined by the very first vinyl pressing of the <em>Second Guessing</em> EP.
-          </p>
-        </div>
-
-        <div class="max-w-3xl mx-auto mb-12 bg-amber-500/10 border border-amber-400/25 rounded-2xl p-6 sm:p-7 text-center">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-2">Studio Note from Jude</p>
-          <p class="font-serif-editorial italic text-base sm:text-lg text-amber-100 leading-relaxed">
-            “Opening the original 2022 master reels felt like reading an old journal you forgot you kept. Putting <em>Jude</em> and <em>Second Guessing</em> onto heavyweight vinyl together feels like closing the circle properly.”
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- ID 21: Jude Midnight Blue 12" LP -->
-          <div onclick="openProductModal(21)" class="vinyl-card cursor-pointer group bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/50 transition flex flex-col">
-            <div class="relative h-64 bg-slate-950/80 flex items-center justify-center p-6 overflow-hidden border-b border-white/5">
-              <div class="relative w-36 h-36">
-                <div class="vinyl-disc absolute inset-0 rounded-full flex items-center justify-center shadow-2xl" style="background:radial-gradient(circle, #1e3a8a 0%, #0f172a 75%); box-shadow: inset 0 0 24px rgba(147,197,253,0.32);">
-                  <div class="w-11 h-11 rounded-full bg-sky-100 border-2 border-slate-950 flex items-center justify-center">
-                    <span class="monogram-jh text-xs text-slate-900 pr-0.5">JH</span>
-                  </div>
-                </div>
-                <div class="relative z-10 w-full h-full rounded-md overflow-hidden shadow-[0_14px_30px_rgba(0,0,0,0.7)] border border-white/15 bg-gradient-to-br from-slate-800 via-slate-900 to-black flex flex-col justify-between p-3">
-                  <div class="absolute inset-0 sleeve-sheen pointer-events-none"></div>
-                  <div class="flex items-center justify-between">
-                    <span class="monogram-jh text-sm text-sky-200">JH</span>
-                    <span class="text-[8px] uppercase tracking-widest text-slate-300/80">180g LP</span>
-                  </div>
-                  <div>
-                    <p class="text-[8px] uppercase tracking-widest text-sky-300/90">4th Anniversary</p>
-                    <p class="font-serif-editorial text-sm text-white leading-tight mt-0.5">Jude</p>
-                    <p class="text-[9px] text-slate-400 mt-0.5">Midnight Blue</p>
-                  </div>
-                </div>
-              </div>
-              <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-sky-200 bg-black/50 border border-sky-400/25 px-2 py-0.5 rounded-full">Wide Retail</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">In Stock</span>
-                <span class="text-sm font-semibold text-amber-200">$29.98</span>
-              </div>
-              <h3 class="font-serif-editorial text-lg text-white mb-1">Jude — Midnight Blue LP</h3>
-              <p class="text-xs text-slate-400 mb-3 flex-1">Matte tip-on jacket, 2022 Austin session notes, original lyric inner sleeve.</p>
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
-                <span class="text-[11px] font-medium text-amber-300 group-hover:underline">Inspect →</span>
-                <button onclick="event.stopPropagation(); addToBag(21);" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-semibold uppercase tracking-wider transition">Add to Bag</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ID 22: Jude Amber Porch Splatter 12" LP -->
-          <div onclick="openProductModal(22)" class="vinyl-card cursor-pointer group bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/50 transition flex flex-col">
-            <div class="relative h-64 bg-slate-950/80 flex items-center justify-center p-6 overflow-hidden border-b border-white/5">
-              <div class="relative w-36 h-36">
-                <div class="vinyl-disc absolute inset-0 rounded-full flex items-center justify-center shadow-2xl" style="background:radial-gradient(circle, #78350f 0%, #fef3c7 38%, #451a03 100%); box-shadow: inset 0 0 22px rgba(251,191,36,0.48);">
-                  <div class="w-11 h-11 rounded-full bg-amber-100 border-2 border-slate-950 flex items-center justify-center">
-                    <span class="monogram-jh text-xs text-slate-900 pr-0.5">JH</span>
-                  </div>
-                </div>
-                <div class="relative z-10 w-full h-full rounded-md overflow-hidden shadow-[0_14px_30px_rgba(0,0,0,0.7)] border border-amber-300/25 bg-gradient-to-br from-amber-950 via-stone-900 to-black flex flex-col justify-between p-3">
-                  <div class="absolute inset-0 sleeve-sheen pointer-events-none"></div>
-                  <div class="flex items-center justify-between">
-                    <span class="monogram-jh text-sm text-amber-300">JH</span>
-                    <span class="text-[8px] uppercase tracking-widest text-amber-200/80">/2500</span>
-                  </div>
-                  <div>
-                    <p class="text-[8px] uppercase tracking-widest text-amber-300/90">Webstore Excl.</p>
-                    <p class="font-serif-editorial text-sm text-white leading-tight mt-0.5">Jude</p>
-                    <p class="text-[9px] text-amber-200/80 mt-0.5">Amber Splatter</p>
-                  </div>
-                </div>
-              </div>
-              <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-amber-200 bg-black/50 border border-amber-400/30 px-2 py-0.5 rounded-full">Hand-Numbered</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Low Stock</span>
-                <span class="text-sm font-semibold text-amber-200">$34.98</span>
-              </div>
-              <h3 class="font-serif-editorial text-lg text-white mb-1">Jude — Amber Porch Splatter</h3>
-              <p class="text-xs text-slate-400 mb-3 flex-1">Numbered gatefold, 35mm debut poster, &amp; bonus track “Weekend Plans” download.</p>
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
-                <span class="text-[11px] font-medium text-amber-300 group-hover:underline">Inspect →</span>
-                <button onclick="event.stopPropagation(); addToBag(22);" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-semibold uppercase tracking-wider transition">Add to Bag</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ID 23: Second Guessing Slate Blue 12" EP -->
-          <div onclick="openProductModal(23)" class="vinyl-card cursor-pointer group bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/50 transition flex flex-col">
-            <div class="relative h-64 bg-slate-950/80 flex items-center justify-center p-6 overflow-hidden border-b border-white/5">
-              <div class="relative w-36 h-36">
-                <div class="vinyl-disc absolute inset-0 rounded-full flex items-center justify-center shadow-2xl" style="background:radial-gradient(circle, #475569 0%, #1e293b 78%); box-shadow: inset 0 0 22px rgba(203,213,225,0.28);">
-                  <div class="w-11 h-11 rounded-full bg-slate-200 border-2 border-slate-950 flex items-center justify-center">
-                    <span class="monogram-jh text-xs text-slate-900 pr-0.5">JH</span>
-                  </div>
-                </div>
-                <div class="relative z-10 w-full h-full rounded-md overflow-hidden shadow-[0_14px_30px_rgba(0,0,0,0.7)] border border-white/15 bg-gradient-to-br from-slate-700 via-slate-900 to-black flex flex-col justify-between p-3">
-                  <div class="absolute inset-0 sleeve-sheen pointer-events-none"></div>
-                  <div class="flex items-center justify-between">
-                    <span class="monogram-jh text-sm text-slate-200">JH</span>
-                    <span class="text-[8px] uppercase tracking-widest text-slate-300/80">12" EP</span>
-                  </div>
-                  <div>
-                    <p class="text-[8px] uppercase tracking-widest text-slate-300/90">1st Time on Vinyl</p>
-                    <p class="font-serif-editorial text-xs text-white leading-tight mt-0.5">Second Guessing</p>
-                    <p class="text-[9px] text-slate-400 mt-0.5">Slate Blue</p>
-                  </div>
-                </div>
-              </div>
-              <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-slate-200 bg-black/50 border border-white/15 px-2 py-0.5 rounded-full">Wide Retail</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">In Stock</span>
-                <span class="text-sm font-semibold text-amber-200">$24.98</span>
-              </div>
-              <h3 class="font-serif-editorial text-lg text-white mb-1">Second Guessing — Slate Blue EP</h3>
-              <p class="text-xs text-slate-400 mb-3 flex-1">33 RPM • Matte single jacket, printed lyric sleeve, &amp; Arlyn Studios notes.</p>
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
-                <span class="text-[11px] font-medium text-amber-300 group-hover:underline">Inspect →</span>
-                <button onclick="event.stopPropagation(); addToBag(23);" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-semibold uppercase tracking-wider transition">Add to Bag</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ID 24: Second Guessing Bone & Amber Splatter 12" EP -->
-          <div onclick="openProductModal(24)" class="vinyl-card cursor-pointer group bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/50 transition flex flex-col">
-            <div class="relative h-64 bg-slate-950/80 flex items-center justify-center p-6 overflow-hidden border-b border-white/5">
-              <div class="relative w-36 h-36">
-                <div class="vinyl-disc absolute inset-0 rounded-full flex items-center justify-center shadow-2xl" style="background:radial-gradient(circle, #f5f5f4 0%, #fde68a 42%, #78350f 100%); box-shadow: inset 0 0 22px rgba(245,158,11,0.38);">
-                  <div class="w-11 h-11 rounded-full bg-stone-100 border-2 border-slate-950 flex items-center justify-center">
-                    <span class="monogram-jh text-xs text-slate-900 pr-0.5">JH</span>
-                  </div>
-                </div>
-                <div class="relative z-10 w-full h-full rounded-md overflow-hidden shadow-[0_14px_30px_rgba(0,0,0,0.7)] border border-amber-200/20 bg-gradient-to-br from-stone-800 via-stone-900 to-black flex flex-col justify-between p-3">
-                  <div class="absolute inset-0 sleeve-sheen pointer-events-none"></div>
-                  <div class="flex items-center justify-between">
-                    <span class="monogram-jh text-sm text-amber-200">JH</span>
-                    <span class="text-[8px] uppercase tracking-widest text-amber-200/80">/1500</span>
-                  </div>
-                  <div>
-                    <p class="text-[8px] uppercase tracking-widest text-amber-300/90">Webstore Excl.</p>
-                    <p class="font-serif-editorial text-xs text-white leading-tight mt-0.5">Second Guessing</p>
-                    <p class="text-[9px] text-stone-300 mt-0.5">Bone &amp; Amber</p>
-                  </div>
-                </div>
-              </div>
-              <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-amber-200 bg-black/50 border border-amber-400/30 px-2 py-0.5 rounded-full">Hand-Numbered</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Low Stock</span>
-                <span class="text-sm font-semibold text-amber-200">$27.98</span>
-              </div>
-              <h3 class="font-serif-editorial text-lg text-white mb-1">Second Guessing — Bone &amp; Amber</h3>
-              <p class="text-xs text-slate-400 mb-3 flex-1">Numbered gatefold, 8x10 35mm session photo print, &amp; printed lyric insert.</p>
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
-                <span class="text-[11px] font-medium text-amber-300 group-hover:underline">Inspect →</span>
-                <button onclick="event.stopPropagation(); addToBag(24);" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-semibold uppercase tracking-wider transition">Add to Bag</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="store" class="py-20 px-4 sm:px-6 border-b border-white/10">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Official Webstore</p>
-            <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white">Vinyl & Physical Catalog</h2>
-            <p class="text-sm text-slate-400 mt-1">7 active pressings — click any record to see what’s inside the sleeve.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <label for="formatFilter" class="text-xs uppercase tracking-wider text-slate-400">Filter:</label>
-            <select id="formatFilter" onchange="renderStore()" class="bg-slate-900 border border-white/15 text-sm text-white rounded-xl px-3.5 py-2 focus:outline-none focus:border-amber-400">
-              <option value="all">All Editions (7)</option>
-              <option value="In Stock">In Stock (3)</option>
-              <option value="Low Stock">Low Stock (2)</option>
-              <option value="Out of Stock">Out of Stock (2)</option>
-            </select>
-          </div>
-        </div>
-        <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <section id="merch" class="py-20 px-4 sm:px-6 bg-[#0d1425] border-b border-white/10">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-10">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Apparel & Goods</p>
-          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white">Merch</h2>
-          <p class="text-sm text-slate-400 mt-1">Heavyweight fleece, washed tees, and Austin porch essentials.</p>
-        </div>
-        <div id="merchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <section id="press" class="py-20 px-4 sm:px-6 bg-[#0b1120] border-b border-white/10">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-10">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Critical Reception</p>
-          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white">Selected Press</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <blockquote class="bg-slate-900/70 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
-            <p class="font-serif-editorial italic text-base text-slate-200 leading-relaxed mb-4">
-              “Warm amber songwriting built for real rooms—zero LED walls, zero gimmicks, just songs that hit harder every time you spin them.”
-            </p>
-            <footer class="text-xs uppercase tracking-widest text-amber-300">Rolling Stone</footer>
-          </blockquote>
-          <blockquote class="bg-slate-900/70 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
-            <p class="font-serif-editorial italic text-base text-slate-200 leading-relaxed mb-4">
-              “A refreshingly un-corporate sophomore record that skips the variant chaos and lets Liam Holloway’s tape-hiss production breathe.”
-            </p>
-            <footer class="text-xs uppercase tracking-widest text-amber-300">Pitchfork • 7.4 / 10</footer>
-          </blockquote>
-          <blockquote class="bg-slate-900/70 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
-            <p class="font-serif-editorial italic text-base text-slate-200 leading-relaxed mb-4">
-              “Jude Holloway turns Austin porch honesty into an arena-sized singalong without losing a single ounce of intimacy.”
-            </p>
-            <footer class="text-xs uppercase tracking-widest text-amber-300">Variety • Chris Willman</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <section id="pictures" class="py-20 px-4 sm:px-6 bg-[#0d1425] border-b border-white/10">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-10">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Personal Archive • Contact Sheet</p>
-          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white">35mm Pictures</h2>
-        </div>
-        <div id="picturesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-      </div>
-    </section>
-
-    <section id="tour" class="py-20 px-4 sm:px-6 border-b border-white/10">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Live Routing • Face Value Only</p>
-            <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white">Every Town Live</h2>
-            <p class="text-sm text-slate-400 mt-1">37 shows wrapped across North America &amp; Europe • No VIP • Strict 10:45 PM curfew.</p>
-          </div>
-          <div class="inline-flex bg-slate-900 border border-white/10 rounded-full p-1 text-xs">
-            <button id="tourTabEU" onclick="renderTour('EU')" class="px-4 py-1.5 rounded-full bg-amber-500 text-slate-950 font-semibold transition">Spring 2026 — UK &amp; Europe</button>
-            <button id="tourTabNA" onclick="renderTour('NA')" class="px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition">Fall 2025 — North America</button>
-          </div>
-        </div>
-        <div id="tourList" class="divide-y divide-white/10 border border-white/10 rounded-3xl bg-slate-900/50 overflow-hidden"></div>
-      </div>
-    </section>
-
-    <section id="updates" class="py-20 px-4 sm:px-6 bg-gradient-to-b from-[#0b1120] to-[#070b14]">
-      <div class="max-w-xl mx-auto text-center">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-2">Holloway Management • Austin, TX</p>
-        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white mb-3">Join the SMS Restock List</h2>
-        <p class="text-sm text-slate-400 mb-7 leading-relaxed">
-          No spam, no algorithm. Just early links for restocked vinyl drops, 8 AM indie pop-ups, and face-value theater presales.
+  <!-- Hero + Playable 16-Bit Mini-Game -->
+  <section id="arcade" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Title Screen Copy -->
+      <div class="lg:col-span-5 space-y-5 text-center lg:text-left">
+        <p class="font-pixel text-[10px] text-[#4ade80] tracking-widest">
+          ▶ INSERT COIN • AUSTIN, TX
         </p>
-        <form onsubmit="handleSmsSignup(event)" class="flex flex-col sm:flex-row gap-3">
-          <input id="smsInput" type="tel" required placeholder="(512) 555-0194" class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400" />
-          <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs uppercase tracking-wider transition">
-            Join List
+        <h1 class="font-pixel text-2xl sm:text-4xl leading-snug text-[#fff3d6]">
+          ORANGE IS<br />
+          <span class="text-[#ff6b1a]">ALSO A FRUIT</span>
+        </h1>
+        <p class="text-xl sm:text-2xl text-[#d6cce0] leading-snug max-w-md mx-auto lg:mx-0">
+          Catch falling oranges &amp; rare test pressings to boost your high score, or scroll down to raid all <strong>12 physical editions</strong> in the Item Shop.
+        </p>
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+          <a href="#store" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[10px] px-5 py-3 hover:bg-[#ffb703]">
+            OPEN SHOP
+          </a>
+          <button onclick="playPreview('Good at Goodbyes, Bad at Staying', 'LEAD SINGLE • 45 RPM', '3:12')" class="pixel-btn bg-[#21172a] text-[#fff3d6] border-[#fff3d6] text-[10px] px-5 py-3 hover:bg-[#332440]">
+            ♪ PLAY OST
           </button>
-        </form>
-        <p id="smsConfirmation" class="hidden mt-4 text-xs text-emerald-300"></p>
+        </div>
+        <p class="font-pixel text-[8px] text-[#ffb703] blink pt-2">
+          USE ← → / A D OR BUTTONS BELOW CANVAS
+        </p>
       </div>
-    </section>
-  </main>
 
-  <footer class="bg-[#070b14] border-t border-white/10 py-10 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="monogram-jh text-2xl text-amber-300 pr-1">JH</span>
-        <span class="text-xs text-slate-400">© 2026 Jude Holloway • Columbia Records / Holloway Management</span>
-      </div>
-      <div class="flex items-center gap-6 text-xs text-slate-400">
-        <a href="#anniversary" class="hover:text-amber-300 transition">Anniversary</a>
-        <a href="#store" class="hover:text-amber-300 transition">Store</a>
-        <a href="#tour" class="hover:text-amber-300 transition">Tour</a>
-        <a href="#updates" class="hover:text-amber-300 transition">Updates</a>
-        <button onclick="openInfoModal('shipping')" class="hover:text-amber-300 transition">Shipping</button>
-        <button onclick="openListenModal()" class="hover:text-amber-300 transition">Listen Now</button>
+      <!-- Right Playable Arcade Cabinet -->
+      <div class="lg:col-span-7">
+        <div class="pixel-box p-3 sm:p-4 rounded-sm">
+          <!-- Cabinet Top HUD -->
+          <div class="flex items-center justify-between font-pixel text-[9px] sm:text-[10px] mb-2 px-1">
+            <span>SCORE: <span id="gameScore" class="text-[#ffb703]">0</span></span>
+            <span class="text-[#4ade80]">STAGE 01</span>
+            <span>BEST: <span id="gameBest" class="text-[#60a5fa]">0</span></span>
+          </div>
+
+          <!-- Responsive Canvas Container -->
+          <div id="canvasWrap" class="w-full h-64 sm:h-72 bg-[#0d0912] border-4 border-[#0a070d] relative overflow-hidden">
+            <canvas id="gameCanvas" class="block w-full h-full"></canvas>
+            <div id="gameOverlay" class="absolute inset-0 bg-[#0a070d]/75 flex flex-col items-center justify-center gap-4 text-center p-4">
+              <p class="font-pixel text-xs sm:text-sm text-[#ffb703]">NAVEL PULP CATCH</p>
+              <p class="text-xl text-[#fff3d6]">Catch 🍊 (+10) &amp; 💿 (+25)!</p>
+              <button id="startGameBtn" class="pixel-btn bg-[#4ade80] text-[#0a070d] text-[10px] px-5 py-3 hover:bg-[#fff3d6]">
+                START GAME
+              </button>
+            </div>
+          </div>
+
+          <!-- Touch / Click Controls Below Canvas -->
+          <div class="flex items-center justify-between gap-3 mt-3">
+            <div class="flex gap-2">
+              <button id="btnLeft" class="pixel-btn bg-[#332440] text-[#fff3d6] text-xs px-5 py-2.5">◀</button>
+              <button id="btnRight" class="pixel-btn bg-[#332440] text-[#fff3d6] text-xs px-5 py-2.5">▶</button>
+            </div>
+            <button id="resetGameBtn" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[9px] px-4 py-2.5">
+              RESTART
+            </button>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- OST / Featured Singles -->
+  <section id="music" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <h2 class="font-pixel text-sm sm:text-base text-[#ffb703] mb-5">♫ SOUNDTRACK / SINGLES</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="pixel-box p-4 flex items-center justify-between gap-4 cursor-pointer hover:border-[#ffb703] transition" onclick="playPreview('Good at Goodbyes, Bad at Staying', 'TRACK 01 • TANGERINE 7&quot;', '3:12')">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-[#ff6b1a] border-4 border-[#0a070d] flex items-center justify-center font-pixel text-sm text-[#0a070d]">▶</div>
+          <div>
+            <p class="font-pixel text-[8px] text-[#4ade80]">JAN 29, 2027 • 45 RPM</p>
+            <h3 class="text-2xl font-bold leading-tight">Good at Goodbyes, Bad at Staying</h3>
+          </div>
+        </div>
+        <span class="font-pixel text-[9px] text-[#ffb703]">3:12</span>
+      </div>
+
+      <div class="pixel-box p-4 flex items-center justify-between gap-4 cursor-pointer hover:border-[#60a5fa] transition" onclick="playPreview('bad at pretending i\'m chill', 'TRACK 02 • SKY BLUE 7&quot;', '2:58')">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-[#60a5fa] border-4 border-[#0a070d] flex items-center justify-center font-pixel text-sm text-[#0a070d]">▶</div>
+          <div>
+            <p class="font-pixel text-[8px] text-[#60a5fa]">MAR 5, 2027 • 45 RPM</p>
+            <h3 class="text-2xl font-bold leading-tight">bad at pretending i'm chill</h3>
+          </div>
+        </div>
+        <span class="font-pixel text-[9px] text-[#ffb703]">2:58</span>
+      </div>
+    </div>
+
+    <h3 class="font-pixel text-[10px] sm:text-xs text-[#4ade80] mt-8 mb-4">★ PREVIOUS RELEASES (ALBUMS &amp; EP)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Every Town There's a Darling (2025 LP) -->
+      <article class="pixel-box p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-[#ff6b1a] transition" onclick="playPreview('Every Town There\'s a Darling', '2025 LP • 12 TRACKS', '3:48')">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 bg-[#c2410c] border-4 border-[#0a070d] flex items-center justify-center font-pixel text-xs text-[#fff3d6] shrink-0">LP2</div>
+          <div class="min-w-0">
+            <p class="font-pixel text-[7px] text-[#ff6b1a]">AUG 15, 2025 • 12 TRACKS</p>
+            <h4 class="text-2xl font-bold leading-tight truncate">Every Town There's a Darling</h4>
+            <p class="text-base text-[#b8aec4]">41:51 • Studio Album</p>
+          </div>
+        </div>
+        <div class="pt-2 border-t-2 border-[#fff3d6]/15 flex items-center justify-between font-pixel text-[8px]">
+          <span class="text-[#d6cce0]">▶ PREVIEW TITLE TRACK</span>
+          <span class="text-[#ffb703]">3:48</span>
+        </div>
+      </article>
+
+      <!-- Second Guessing (2023 EP) -->
+      <article class="pixel-box p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-[#60a5fa] transition" onclick="playPreview('Too Close to Call', '2023 EP • 6 TRACKS', '3:09')">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 bg-[#3b82f6] border-4 border-[#0a070d] flex items-center justify-center font-pixel text-xs text-[#0a070d] shrink-0">EP</div>
+          <div class="min-w-0">
+            <p class="font-pixel text-[7px] text-[#60a5fa]">OCT 20, 2023 • 6 TRACKS</p>
+            <h4 class="text-2xl font-bold leading-tight truncate">Second Guessing</h4>
+            <p class="text-base text-[#b8aec4]">20:35 • EP</p>
+          </div>
+        </div>
+        <div class="pt-2 border-t-2 border-[#fff3d6]/15 flex items-center justify-between font-pixel text-[8px]">
+          <span class="text-[#d6cce0]">▶ PREVIEW LEAD SINGLE</span>
+          <span class="text-[#ffb703]">3:09</span>
+        </div>
+      </article>
+
+      <!-- Jude (2022 LP) -->
+      <article class="pixel-box p-4 flex flex-col justify-between gap-3 cursor-pointer hover:border-[#ffb703] transition" onclick="playPreview('Dinner & a Movie', '2022 LP • 13 TRACKS', '3:14')">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 bg-[#3f3f46] border-4 border-[#0a070d] flex items-center justify-center font-pixel text-xs text-[#fff3d6] shrink-0">LP1</div>
+          <div class="min-w-0">
+            <p class="font-pixel text-[7px] text-[#ffb703]">JUN 10, 2022 • 13 TRACKS</p>
+            <h4 class="text-2xl font-bold leading-tight truncate">Jude</h4>
+            <p class="text-base text-[#b8aec4]">40:42 • Debut Album</p>
+          </div>
+        </div>
+        <div class="pt-2 border-t-2 border-[#fff3d6]/15 flex items-center justify-between font-pixel text-[8px]">
+          <span class="text-[#d6cce0]">▶ PREVIEW LEAD SINGLE</span>
+          <span class="text-[#ffb703]">3:14</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Item Shop (All 12 Physical Variants) -->
+  <section id="store" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="font-pixel text-[9px] text-[#ff6b1a]">MERCHANT: AUSTIN WAREHOUSE</p>
+        <h2 class="font-pixel text-lg sm:text-xl text-[#fff3d6] mt-2">ITEM SHOP (12 EDITIONS)</h2>
+      </div>
+      <div class="flex flex-wrap gap-2" id="filterBar">
+        <button class="filter-pill active pixel-btn bg-[#21172a] text-[#fff3d6] text-[8px] px-3 py-2" data-filter="All">ALL</button>
+        <button class="filter-pill pixel-btn bg-[#21172a] text-[#fff3d6] text-[8px] px-3 py-2" data-filter='12" LP'>12" LP</button>
+        <button class="filter-pill pixel-btn bg-[#21172a] text-[#fff3d6] text-[8px] px-3 py-2" data-filter='7" Single'>7" SINGLE</button>
+        <button class="filter-pill pixel-btn bg-[#21172a] text-[#fff3d6] text-[8px] px-3 py-2" data-filter="CD">CD</button>
+        <button class="filter-pill pixel-btn bg-[#21172a] text-[#fff3d6] text-[8px] px-3 py-2" data-filter="Cassette">CASSETTE</button>
+      </div>
+    </div>
+    <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- World Tour Stage Select -->
+  <section id="tour" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="pixel-box p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <p class="font-pixel text-[9px] text-[#4ade80]">WORLD MAP • ARCHIVE</p>
+          <h2 class="font-pixel text-base sm:text-xl text-[#ffb703] mt-2">EVERY TOWN LIVE</h2>
+        </div>
+        <div class="flex gap-2">
+          <button id="tourEuBtn" class="pixel-btn bg-[#ffb703] text-[#0a070d] text-[8px] px-3 py-2">UK &amp; EU</button>
+          <button id="tourNaBtn" class="pixel-btn bg-[#332440] text-[#fff3d6] text-[8px] px-3 py-2">NORTH AM.</button>
+        </div>
+      </div>
+      <div id="tourList" class="divide-y-2 divide-[#fff3d6]/15"></div>
+    </div>
+  </section>
+
+  <!-- Save Point / SMS Alerts -->
+  <section id="updates" class="max-w-2xl mx-auto px-4 sm:px-6 py-12 text-center">
+    <div class="pixel-box p-6 sm:p-8">
+      <p class="font-pixel text-[9px] text-[#ff6b1a]">★ SAVE POINT</p>
+      <h2 class="font-pixel text-base sm:text-lg text-[#fff3d6] mt-2">JOIN SMS ALERT LIST</h2>
+      <p class="text-xl text-[#d6cce0] mt-3">Get warp links for signed drops &amp; indie shop restocks.</p>
+      <form id="signupForm" class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <input type="text" id="signupInput" required placeholder="EMAIL OR PHONE..." class="flex-1 px-4 py-3 bg-[#0d0912] border-4 border-[#0a070d] text-[#fff3d6] text-xl focus:outline-none focus:border-[#ffb703]" />
+        <button type="submit" class="pixel-btn bg-[#4ade80] text-[#0a070d] text-[10px] px-5 py-3 hover:bg-[#fff3d6]">
+          SAVE
+        </button>
+      </form>
+      <p id="signupConfirm" class="hidden font-pixel text-[9px] text-[#4ade80] mt-4">★ PROGRESS SAVED! SEE YOU APR 9.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center font-pixel text-[8px] text-[#9e92aa] py-8">
+    © 2027 COLUMBIA RECORDS / HOLLOWAY MANAGEMENT • AUSTIN, TX
   </footer>
 
-  <!-- =========================================================================
-       PRODUCT DETAIL MODAL
-       ========================================================================= -->
-  <div id="productModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
-    <div class="bg-[#111827] border border-white/15 rounded-3xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
-      <button onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Close modal">✕</button>
+  <!-- Item Inspect Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="pixel-box w-full max-w-lg p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b-2 border-[#fff3d6]/20 pb-3 mb-4">
+        <span class="font-pixel text-[9px] text-[#ffb703]">ITEM INSPECT</span>
+        <button id="closeProductModal" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[9px] px-2.5 py-1">X</button>
+      </div>
       <div id="productModalBody"></div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       LISTEN NOW MODAL
-       ========================================================================= -->
-  <div id="listenModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeListenModal()">
-    <div class="bg-[#111827] border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl text-center">
-      <button onclick="closeListenModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Close modal">✕</button>
-      <span class="monogram-jh text-3xl text-amber-300 pr-1 block mb-2">JH</span>
-      <h3 class="font-serif-editorial text-2xl text-white mb-1">Listen to Jude Holloway</h3>
-      <p class="text-xs text-slate-400 mb-6">Choose your preferred streaming platform</p>
-      <div class="space-y-2.5 text-sm">
-        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-white transition">Spotify</a>
-        <a href="https://music.apple.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-white transition">Apple Music</a>
-        <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-white transition">YouTube Music</a>
-        <a href="https://music.amazon.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-white transition">Amazon Music</a>
-        <a href="https://tidal.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-white transition">Tidal</a>
-        <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-white transition">SoundCloud</a>
+  <!-- Inventory Drawer -->
+  <div id="bagDrawer" class="hidden fixed inset-0 z-50 bg-black/75 flex justify-end">
+    <div class="w-full max-w-md bg-[#21172a] border-l-4 border-[#fff3d6] h-full flex flex-col p-5">
+      <div class="flex items-center justify-between border-b-2 border-[#fff3d6]/20 pb-4">
+        <h3 class="font-pixel text-xs text-[#ffb703]">INVENTORY BAG</h3>
+        <button id="closeBagBtn" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[9px] px-2.5 py-1">X</button>
       </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       SHOPPING BAG DRAWER
-       ========================================================================= -->
-  <div id="bagDrawer" class="hidden fixed inset-0 z-[85] bg-black/70 backdrop-blur-sm flex justify-end" onclick="if(event.target===this) toggleBag(false)">
-    <div class="w-full max-w-sm bg-[#0f172a] border-l border-white/10 h-full flex flex-col shadow-2xl">
-      <div class="p-5 border-b border-white/10 flex items-center justify-between">
-        <h3 class="font-serif-editorial text-xl text-white">Your Bag</h3>
-        <button onclick="toggleBag(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Close bag">✕</button>
-      </div>
-      <div id="bagItemsList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-      <div class="p-5 border-t border-white/10 bg-[#0b1120]">
-        <div class="flex items-center justify-between text-sm mb-4">
-          <span class="text-slate-400">Subtotal</span>
-          <span id="bagSubtotal" class="font-semibold text-amber-200">$0.00</span>
+      <div id="bagItems" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+      <div class="border-t-2 border-[#fff3d6]/20 pt-4 space-y-3">
+        <div class="flex justify-between font-pixel text-[10px]">
+          <span>TOTAL</span>
+          <span id="bagSubtotal" class="text-[#4ade80]">$0.00</span>
         </div>
-        <button onclick="showToast('Checkout ships from Austin, TX — demo store'); toggleBag(false);" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs uppercase tracking-wider transition">
-          Proceed to Checkout
+        <button id="checkoutBtn" class="pixel-btn w-full bg-[#4ade80] text-[#0a070d] text-[10px] py-3.5 hover:bg-[#fff3d6]">
+          CHECKOUT (DEMO)
         </button>
       </div>
     </div>
   </div>
 
-  <div id="toastBox" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-24 right-6 z-[110] bg-amber-500 text-slate-950 font-semibold text-xs px-5 py-3 rounded-full shadow-2xl"></div>
-
-  <!-- Sticky Bottom Audio Preview Bar (Hidden until a track is clicked) -->
-  <div id="audioPlayerBar" class="hidden fixed bottom-0 inset-x-0 z-[75] bg-[#0b1120]/95 backdrop-blur-xl border-t border-white/15 px-4 sm:px-6 py-3 shadow-[0_-12px_40px_rgba(0,0,0,0.65)]">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0 w-1/3">
-        <div class="w-10 h-10 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0">
-          <span class="monogram-jh text-base text-amber-300 pr-0.5">JH</span>
-        </div>
+  <!-- Sticky Bottom Audio Bar -->
+  <div id="miniPlayer" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d0912] border-t-4 border-[#ff6b1a] px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="togglePlayBtn" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[9px] px-3 py-2 shrink-0">II</button>
         <div class="min-w-0">
-          <p id="playerTrackTitle" class="text-xs sm:text-sm font-medium text-white truncate">Select a track</p>
-          <p id="playerAlbumTitle" class="text-[10px] sm:text-xs text-slate-400 truncate">Jude Holloway</p>
+          <p id="playerTitle" class="text-xl font-bold truncate leading-none">Track</p>
+          <p id="playerSub" class="font-pixel text-[7px] text-[#ffb703] truncate mt-1">OST</p>
         </div>
       </div>
-
-      <div class="flex-1 max-w-md flex flex-col items-center gap-1">
-        <div class="flex items-center gap-4">
-          <button onclick="togglePlayPause()" id="playerPlayBtn" class="w-8 h-8 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center text-xs font-bold transition">
-            ⏸
-          </button>
-        </div>
-        <div class="w-full flex items-center gap-2 text-[10px] font-mono text-slate-400">
-          <span id="playerCurrentTime">0:00</span>
-          <input id="playerScrubber" type="range" min="0" max="100" value="0" oninput="scrubPlayer(this.value)" class="player-scrub flex-1" />
-          <span id="playerDuration">0:30</span>
-        </div>
+      <div class="flex items-center gap-3">
+        <span id="playerDur" class="font-pixel text-[8px] text-[#4ade80] hidden sm:inline">3:12</span>
+        <button id="closePlayerBtn" class="pixel-btn bg-[#332440] text-[#fff3d6] text-[8px] px-2.5 py-1.5">X</button>
       </div>
-
-      <div class="flex items-center justify-end gap-3 w-1/3">
-        <span class="hidden md:inline text-[10px] uppercase tracking-widest text-amber-300/80 border border-amber-400/25 px-2.5 py-0.5 rounded-full">30s Preview</span>
-        <button onclick="closeAudioPlayer()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 text-xs flex items-center justify-center transition">✕</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Store Info Modal (Shipping / Terms / Privacy) -->
-  <div id="infoModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeInfoModal()">
-    <div class="bg-[#111827] border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
-      <button onclick="closeInfoModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
-      <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300 mb-1">Holloway Management • Webstore</p>
-      <h3 id="infoModalTitle" class="font-serif-editorial text-2xl text-white mb-3">Shipping &amp; Orders</h3>
-      <div id="infoModalBody" class="text-sm text-slate-300 leading-relaxed space-y-2.5"></div>
     </div>
   </div>
 
   <script>
-    const SITE_MAINTENANCE_MODE = false;
-
-    function applyMaintenanceState() {
-      const overlay = document.getElementById('maintenanceOverlay');
-      const relock = document.getElementById('relockBtn');
-      if (SITE_MAINTENANCE_MODE) {
-        overlay.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-      } else {
-        overlay.classList.add('hidden');
-        relock.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      }
-    }
-
-    function enableAdminPreview() {
-      document.getElementById('maintenanceOverlay').classList.add('hidden');
-      document.getElementById('relockBtn').classList.remove('hidden');
-      document.body.classList.remove('overflow-hidden');
-      showToast('Admin Preview enabled — public view stays locked.');
-    }
-
-    function relockSite() {
-      document.getElementById('maintenanceOverlay').classList.remove('hidden');
-      document.getElementById('relockBtn').classList.add('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    const storeCatalog = [
-      {
-        id: 1,
-        project: "Every Town There's a Darling (2025 LP)",
-        name: "Standard Black LP",
-        edition: "Open Pressing",
-        format: "12\" LP",
-        price: 29.98,
-        status: "In Stock",
-        releaseDate: "Aug 15, 2025 (Restocked June 2026)",
-        retailer: "Wide Retail",
-        img: "https://placehold.co/500x500/1e293b/f59e0b?text=Every+Town+Black+LP",
-        inside: ["Gatefold jacket", "Printed lyric insert", "Anti-static inner dust sleeve"],
-        notes: "Fresh repress restocked June 2026; shipping from Austin, TX.",
-        tracks: [
-          "Side A: treason (intro)", "Bad Thing", "Sailor Moon", "avidazen", "Dog Years", "Kiss Me, Connell",
-          "Side B: Good Morning, Mike", "Chain Reaction", "Roll Away My Stone", "Sunset Tower / You", "Every Town There's a Darling", "Cleats / Yes Ma'am"
-        ]
-      },
-      {
-        id: 12,
-        project: "Jude (2022 LP)",
-        name: "Standard Black LP",
-        edition: "Original Pressing",
-        format: "12\" LP",
-        price: 27.98,
-        status: "Out of Stock",
-        releaseDate: "Jun 10, 2022",
-        retailer: "Wide Retail",
-        img: "https://placehold.co/500x500/18181b/94a3b8?text=Jude+2022+Black+LP",
-        inside: ["Minimalist 35mm monochrome sleeve", "Standard black 12\" LP"],
-        notes: "Currently sold out; join waitlist for next repress.",
-        tracks: [
-          "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
-          "Same Old Song", "Take You Down", "Head of the Love Club", "Paris, Country",
-          "Full Moon", "Million Times Over", "My First Year as Batman", "Paige & Poynt"
-        ]
-      },
-      {
-        id: 21,
-        project: "Jude (2022 LP — 4th Anniversary)",
-        name: "Midnight Blue 12\" LP",
-        edition: "Anniversary Edition",
-        format: "180g Translucent Midnight Blue 12\" LP",
-        price: 29.98,
-        status: "In Stock",
-        releaseDate: "June 10, 2026",
-        retailer: "Wide Retail",
-        img: "https://placehold.co/500x500/1e3a8a/e0f2fe?text=Midnight+Blue+LP",
-        inside: ["Matte tip-on jacket", "2022 Austin session notes", "Original lyric inner sleeve"],
-        notes: "4th Anniversary debut album edition.",
-        tracks: [
-          "Side A: Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day", "Same Old Song", "Take You Down",
-          "Side B: Head of the Love Club", "Paris, Country", "Full Moon", "Million Times Over", "My First Year as Batman", "Paige & Poynt"
-        ]
-      },
-      {
-        id: 22,
-        project: "Jude (2022 LP — 4th Anniversary)",
-        name: "Amber Porch Splatter 12\" LP",
-        edition: "Limited (2,500)",
-        format: "Clear w/ Amber Porch Splatter 12\" LP",
-        price: 34.98,
-        status: "Low Stock",
-        releaseDate: "June 10, 2026",
-        retailer: "Webstore Exclusive",
-        img: "https://placehold.co/500x500/451a03/fde68a?text=Amber+Porch+Splatter",
-        inside: ["Hand-numbered gatefold jacket", "35mm monochrome debut poster", "Bonus track 'Weekend Plans' digital download"],
-        notes: "Strict limit 1 per customer; webstore exclusive.",
-        tracks: [
-          "Side A: Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day", "Same Old Song", "Take You Down",
-          "Side B: Head of the Love Club", "Paris, Country", "Full Moon", "Million Times Over", "My First Year as Batman", "Paige & Poynt",
-          "Digital Bonus: Weekend Plans"
-        ]
-      },
-      {
-        id: 23,
-        project: "Second Guessing EP (2023)",
-        name: "Slate Blue 12\" EP",
-        edition: "Anniversary Companion",
-        format: "180g Translucent Slate Blue 12\" EP (33 RPM)",
-        price: 24.98,
-        status: "In Stock",
-        releaseDate: "June 10, 2026",
-        retailer: "Wide Retail",
-        img: "https://placehold.co/500x500/334155/cbd5e1?text=Slate+Blue+EP",
-        inside: ["Matte single jacket", "Printed lyric sleeve", "Arlyn Studios session notes"],
-        notes: "First-ever vinyl pressing celebrating debut anniversary.",
-        tracks: [
-          "Side A: Too Close to Call", "Second Guessing", "Drive Slow",
-          "Side B: hush", "Overthinker", "Last Word"
-        ]
-      },
-      {
-        id: 24,
-        project: "Second Guessing EP (2023)",
-        name: "Bone & Amber Splatter 12\" EP",
-        edition: "Limited (1,500)",
-        format: "Bone White w/ Amber Splatter 12\" EP (33 RPM)",
-        price: 27.98,
-        status: "Low Stock",
-        releaseDate: "June 10, 2026",
-        retailer: "Webstore Exclusive",
-        img: "https://placehold.co/500x500/292524/fcd34d?text=Bone+%26+Amber+EP",
-        inside: ["Hand-numbered gatefold", "8x10 35mm session photo print", "Printed lyric insert"],
-        notes: "Strict limit 1 per customer; webstore exclusive.",
-        tracks: [
-          "Side A: Too Close to Call", "Second Guessing", "Drive Slow",
-          "Side B: hush", "Overthinker", "Last Word"
-        ]
-      },
-      {
-        id: 16,
-        project: "Mistletoe & Overtime (2024 Single)",
-        name: "7\" Translucent Red Vinyl",
-        edition: "Limited (3,000)",
-        format: "7\" Single (45 RPM)",
-        price: 15.00,
-        status: "Out of Stock",
-        releaseDate: "Nov 2024",
-        retailer: "Webstore",
-        img: "https://placehold.co/500x500/7f1d1d/fecaca?text=Mistletoe+7in+Red",
-        inside: ["Die-cut holiday sleeve", "Full instrumental B-side"],
-        notes: "All 3,000 holiday 7\" copies sold out.",
-        tracks: ["Side A: Mistletoe & Overtime", "Side B: Mistletoe & Overtime (Instrumental)"]
-      }
+    const catalog = [
+      { id: 1, name: 'Good at Goodbyes, Bad at Staying 7"', format: '7" Single', edition: 'Limited', limited: '3,500', retailer: 'Webstore', colorway: 'Opaque Tangerine Peel', release: '2027-01-29', price: 16.00, extras: '45 RPM; Side B acoustic demo; printed lyric insert', color: '#ff6b1a' },
+      { id: 2, name: "bad at pretending i'm chill 7\"", format: '7" Single', edition: 'Limited', limited: '3,000', retailer: 'Webstore / Indie', colorway: 'Translucent Sky Blue', release: '2027-03-05', price: 16.00, extras: '45 RPM; Side B instrumental tape loop; polaroid print', color: '#60a5fa' },
+      { id: 3, name: 'Standard Black LP', format: '12" LP', edition: 'Standard', limited: 'Open', retailer: 'Wide Retail', colorway: 'Standard Black', release: '2027-04-09', price: 29.98, extras: 'Heavyweight gatefold jacket, anti-static inner sleeve, folded lyric sheet', color: '#3f3f46' },
+      { id: 4, name: 'Webstore Signed "Navel Pulp" LP', format: '12" LP', edition: 'Rare', limited: '5,000', retailer: 'Webstore', colorway: 'Translucent Tangerine w/ White Pulp Splatter', release: '2027-04-09', price: 34.98, extras: '180g vinyl, hand-signed 35mm macro art card, 2026–2027 studio contact sheet', color: '#fb8500' },
+      { id: 5, name: 'Spotify Fans First "Morning Light" LP', format: '12" LP', edition: 'Rare', limited: '3,000', retailer: 'Spotify Fans First', colorway: 'Sunlit Amber & Cream Swirl', release: '2027-04-09', price: 32.98, extras: 'Hand-numbered gatefold sleeve, 35mm foldout poster', color: '#ffb703' },
+      { id: 6, name: 'Indie Exclusive "Rind & Seed" LP', format: '12" LP', edition: 'Indie', limited: '4,000', retailer: 'Indie Record Stores', colorway: 'Opaque Burnt Orange Marble', release: '2027-04-09', price: 31.98, extras: 'Indie-exclusive spiral notebook lyric zine (handwritten drafts)', color: '#c2410c' },
+      { id: 7, name: 'Target Exclusive "Late Checkout" LP', format: '12" LP', edition: 'Exclusive', limited: '5,000', retailer: 'Target', colorway: 'Opaque Frosted Glass', release: '2027-04-09', price: 31.98, extras: 'Physical-only bonus track ("16. 3:40 AM (Voice Memo)"), 8-page photo booklet', color: '#cbd5e1' },
+      { id: 8, name: 'Urban Outfitters "Midnight Drive" LP', format: '12" LP', edition: 'Exclusive', limited: '2,500', retailer: 'Urban Outfitters', colorway: 'Translucent Smoky Olive', release: '2027-04-09', price: 32.98, extras: 'Gatefold jacket, sticker sheet, replica motel keycard', color: '#84cc16' },
+      { id: 9, name: 'Barnes & Noble "Sunday Paper" LP', format: '12" LP', edition: 'Exclusive', limited: '2,500', retailer: 'Barnes & Noble', colorway: 'Warm Cream / Ivory', release: '2027-04-09', price: 31.98, extras: 'Printed lyric booklet, bookmark insert', color: '#e7dcc8' },
+      { id: 10, name: 'Standard Jewel Case CD', format: 'CD', edition: 'Standard', limited: 'Open', retailer: 'Wide Retail', colorway: 'Standard Silver', release: '2027-04-09', price: 13.98, extras: '16-page lyric and 35mm photo booklet', color: '#94a3b8' },
+      { id: 11, name: 'Webstore Signed CD', format: 'CD', edition: 'Rare', limited: '4,000', retailer: 'Webstore', colorway: 'Standard Silver', release: '2027-04-09', price: 17.98, extras: 'Hand-signed booklet cover', color: '#fb923c' },
+      { id: 12, name: 'Webstore "Tape Hiss" Cassette', format: 'Cassette', edition: 'Rare', limited: '2,000', retailer: 'Webstore', colorway: 'Translucent Tangerine Smoke', release: '2027-04-09', price: 14.98, extras: 'Clear case, J-card with studio liner notes', color: '#ea580c' }
     ];
 
-    const merchCatalog = [
-      { id: 101, name: "Jude 4th Anniversary Hoodie", price: 64.00, status: "In Stock", img: "https://placehold.co/500x500/1e293b/fcd34d?text=4th+Anni+Hoodie", desc: "Heavyweight slate fleece with embroidered cursive JH crest." },
-      { id: 102, name: "Second Guessing EP 35mm Tee", price: 32.00, status: "In Stock", img: "https://placehold.co/500x500/0f172a/cbd5e1?text=35mm+Session+Tee", desc: "Soft-washed cotton featuring Arlyn Studios contact sheet art." },
-      { id: 103, name: "Austin Porch Tote Bag", price: 22.00, status: "In Stock", img: "https://placehold.co/500x500/292524/f59e0b?text=Porch+Tote+Bag", desc: "Heavy canvas tote sized to hold up to 10 LPs." }
-    ];
-
-    let bag = [];
-
-    function statusBadge(status) {
-      if (status === 'In Stock') return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
-      if (status === 'Low Stock') return 'bg-amber-500/15 text-amber-300 border-amber-400/30';
-      return 'bg-rose-500/15 text-rose-300 border-rose-400/30';
-    }
-
-    function vinylWaxStyle(id) {
-      const styles = {
-        1: 'background-color:#111111; border:1px solid rgba(255,255,255,0.12);',
-        12: 'background-color:#141414; border:1px solid rgba(255,255,255,0.12);',
-        16: 'background-color:rgba(185,28,28,0.88); box-shadow: inset 0 0 22px rgba(254,202,202,0.28);',
-        21: 'background:radial-gradient(circle, #1e3a8a 0%, #0f172a 75%); box-shadow: inset 0 0 24px rgba(147,197,253,0.3);',
-        22: 'background:radial-gradient(circle, #78350f 0%, #fef3c7 38%, #451a03 100%); box-shadow: inset 0 0 20px rgba(251,191,36,0.45);',
-        23: 'background:radial-gradient(circle, #475569 0%, #1e293b 78%); box-shadow: inset 0 0 22px rgba(203,213,225,0.25);',
-        24: 'background:radial-gradient(circle, #f5f5f4 0%, #fde68a 42%, #78350f 100%); box-shadow: inset 0 0 22px rgba(245,158,11,0.35);'
-      };
-      return styles[id] || 'background-color:#18181b;';
-    }
-
-    function renderStore() {
-      const filter = document.getElementById('formatFilter')?.value || 'all';
-      const grid = document.getElementById('storeGrid');
-      if (!grid) return;
-      const items = filter === 'all' ? storeCatalog : storeCatalog.filter(i => i.status === filter);
-      grid.innerHTML = items.map(item => `
-        <div onclick="openProductModal(${item.id})" class="vinyl-card cursor-pointer group bg-slate-900/75 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/45 transition flex flex-col">
-          <div class="relative h-64 bg-slate-950/70 flex items-center justify-center p-6 overflow-hidden border-b border-white/5">
-            <div class="relative w-40 h-40">
-              <div class="vinyl-disc absolute inset-0 rounded-full flex items-center justify-center shadow-2xl" style="${vinylWaxStyle(item.id)}">
-                <div class="w-12 h-12 rounded-full bg-amber-100 border-2 border-slate-900 flex items-center justify-center">
-                  <span class="monogram-jh text-xs text-slate-900 pr-0.5">JH</span>
-                </div>
-              </div>
-              <div class="relative z-10 w-full h-full rounded-md overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.65)] border border-white/15 bg-slate-900 flex flex-col justify-between p-3.5">
-                <div class="flex items-center justify-between">
-                  <span class="monogram-jh text-sm text-amber-300">JH</span>
-                  <span class="text-[9px] uppercase tracking-widest text-slate-300/80">${item.format.includes('7"') ? '7" 45 RPM' : '12" LP'}</span>
-                </div>
-                <div>
-                  <p class="text-[9px] uppercase tracking-widest text-amber-200/80 line-clamp-1">${item.project}</p>
-                  <p class="font-serif-editorial text-sm text-white leading-tight mt-0.5">${item.name}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="p-5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${statusBadge(item.status)}">${item.status}</span>
-              <span class="text-sm font-semibold text-amber-200">$${item.price.toFixed(2)}</span>
-            </div>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">${item.project}</p>
-            <h3 class="font-serif-editorial text-xl text-white mt-0.5 mb-1">${item.name}</h3>
-            <p class="text-xs text-slate-400 flex-1">${item.retailer} • ${item.edition}</p>
-            <button onclick="event.stopPropagation(); ${item.status === 'Out of Stock' ? `showToast('Added to waitlist for ${item.name}')` : `addToBag(${item.id})`}" class="mt-4 w-full py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition ${item.status === 'Out of Stock' ? 'bg-white/10 text-slate-300 hover:bg-white/20' : 'bg-amber-500 text-slate-950 hover:bg-amber-400'}">
-              ${item.status === 'Out of Stock' ? 'Join Waitlist' : 'Add to Bag'}
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderMerch() {
-      const grid = document.getElementById('merchGrid');
-      if (!grid) return;
-
-      const merchMockup = (id) => {
-        if (id === 101) {
-          return `
-            <div class="relative w-full h-64 bg-gradient-to-b from-slate-950 to-slate-900/90 flex items-center justify-center overflow-hidden border-b border-white/5 p-6">
-              <div class="absolute inset-0 opacity-20 film-grain"></div>
-              <svg viewBox="0 0 220 220" class="w-48 h-48 drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)] group-hover:scale-[1.04] transition duration-500">
-                <path d="M76 42 Q110 18 144 42 L152 62 Q110 72 68 62 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-                <path d="M98 62 L96 102 M122 62 L124 102" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="96" cy="103" r="2" fill="#f59e0b"/>
-                <circle cx="124" cy="103" r="2" fill="#f59e0b"/>
-                <path d="M68 62 L30 92 L46 158 L64 152 L64 190 L156 190 L156 152 L174 158 L190 92 L152 62 Z" fill="#1e293b" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-                <rect x="64" y="182" width="92" height="10" rx="2" fill="#0f172a"/>
-                <path d="M44 150 L62 145 L64 154 L46 159 Z" fill="#0f172a"/>
-                <path d="M176 150 L158 145 L156 154 L174 159 Z" fill="#0f172a"/>
-                <path d="M78 146 L142 146 L138 176 L82 176 Z" fill="#172033" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
-                <text x="110" y="114" text-anchor="middle" fill="#fcd34d" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="28" letter-spacing="-2">JH</text>
-                <text x="110" y="128" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="2.2">2022–2026 • AUSTIN, TX</text>
-              </svg>
-              <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-amber-300/80 bg-black/40 border border-white/10 px-2 py-0.5 rounded-full">14oz Fleece</span>
-            </div>
-          `;
-        }
-        if (id === 102) {
-          return `
-            <div class="relative w-full h-64 bg-gradient-to-b from-slate-950 to-slate-900/90 flex items-center justify-center overflow-hidden border-b border-white/5 p-6">
-              <div class="absolute inset-0 opacity-20 film-grain"></div>
-              <svg viewBox="0 0 220 220" class="w-48 h-48 drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)] group-hover:scale-[1.04] transition duration-500">
-                <path d="M72 48 L36 74 L52 110 L70 98 L70 188 L150 188 L150 98 L168 110 L184 74 L148 48 Q110 66 72 48 Z" fill="#18181b" stroke="#3f3f46" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M84 49 Q110 64 136 49" fill="none" stroke="#52525b" stroke-width="3"/>
-                <rect x="82" y="76" width="56" height="44" rx="2" fill="#09090b" stroke="#d4d4d8" stroke-width="1"/>
-                <rect x="86" y="80" width="22" height="16" fill="#27272a"/>
-                <rect x="112" y="80" width="22" height="16" fill="#3f3f46"/>
-                <rect x="86" y="100" width="22" height="16" fill="#3f3f46"/>
-                <rect x="112" y="100" width="22" height="16" fill="#1f2937"/>
-                <circle cx="97" cy="88" r="3" fill="#f59e0b" opacity="0.6"/>
-                <text x="110" y="132" text-anchor="middle" fill="#e4e4e7" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="8.5">Second Guessing EP</text>
-                <text x="110" y="140" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="5">ARLYN STUDIOS • 35MM</text>
-              </svg>
-              <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-slate-300 bg-black/40 border border-white/10 px-2 py-0.5 rounded-full">Garment-Dyed</span>
-            </div>
-          `;
-        }
-        return `
-          <div class="relative w-full h-64 bg-gradient-to-b from-slate-950 to-slate-900/90 flex items-center justify-center overflow-hidden border-b border-white/5 p-6">
-            <div class="absolute inset-0 opacity-20 film-grain"></div>
-            <svg viewBox="0 0 220 220" class="w-48 h-48 drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)] group-hover:scale-[1.04] transition duration-500">
-              <path d="M78 86 C78 24, 142 24, 142 86" fill="none" stroke="#d6d3d1" stroke-width="8" stroke-linecap="round"/>
-              <path d="M84 86 C84 36, 136 36, 136 86" fill="none" stroke="#a8a29e" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
-              <path d="M56 86 L164 86 L158 192 Q158 198 152 198 L68 198 Q62 198 62 192 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="2"/>
-              <line x1="57" y1="96" x2="163" y2="96" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 2"/>
-              <circle cx="110" cy="140" r="30" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="3 2"/>
-              <text x="110" y="138" text-anchor="middle" fill="#0f172a" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="22" letter-spacing="-1.5">JH</text>
-              <text x="110" y="152" text-anchor="middle" fill="#b45309" font-family="Inter, sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.8">AUSTIN PORCH</text>
-              <text x="110" y="182" text-anchor="middle" fill="#57534e" font-family="monospace" font-size="6">HOLDS UP TO 10 LPS</text>
-            </svg>
-            <span class="absolute top-3 left-3 text-[9px] uppercase tracking-widest text-amber-200 bg-black/40 border border-white/10 px-2 py-0.5 rounded-full">Heavy Canvas</span>
-          </div>
-        `;
-      };
-
-      grid.innerHTML = merchCatalog.map(item => `
-        <div class="group bg-slate-900/75 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/45 transition flex flex-col">
-          ${merchMockup(item.id)}
-          <div class="p-5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${statusBadge(item.status)}">${item.status}</span>
-              <span class="text-sm font-semibold text-amber-200">$${item.price.toFixed(2)}</span>
-            </div>
-            <h3 class="font-serif-editorial text-xl text-white mb-1">${item.name}</h3>
-            <p class="text-xs text-slate-400 flex-1 mb-4">${item.desc}</p>
-            <button onclick="addMerchToBag(${item.id})" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-slate-950 text-white text-xs font-semibold uppercase tracking-wider transition">
-              Add to Bag
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Simulated 30s Audio Preview Player
-    let playerTimer = null;
-    let playerPlaying = false;
-    let playerSeconds = 0;
-
-    function playPreview(trackTitle, albumTitle) {
-      document.getElementById('audioPlayerBar').classList.remove('hidden');
-      document.getElementById('playerTrackTitle').textContent = trackTitle;
-      document.getElementById('playerAlbumTitle').textContent = albumTitle;
-      playerSeconds = 0;
-      playerPlaying = true;
-      document.getElementById('playerPlayBtn').textContent = '⏸';
-      updatePlayerUI();
-      clearInterval(playerTimer);
-      playerTimer = setInterval(() => {
-        if (!playerPlaying) return;
-        playerSeconds++;
-        if (playerSeconds >= 30) {
-          playerSeconds = 0;
-          playerPlaying = false;
-          document.getElementById('playerPlayBtn').textContent = '▶';
-        }
-        updatePlayerUI();
-      }, 1000);
-    }
-
-    function togglePlayPause() {
-      playerPlaying = !playerPlaying;
-      document.getElementById('playerPlayBtn').textContent = playerPlaying ? '⏸' : '▶';
-    }
-
-    function scrubPlayer(val) {
-      playerSeconds = Math.round((val / 100) * 30);
-      updatePlayerUI();
-    }
-
-    function updatePlayerUI() {
-      const s = String(playerSeconds).padStart(2, '0');
-      document.getElementById('playerCurrentTime').textContent = `0:${s}`;
-      document.getElementById('playerScrubber').value = Math.round((playerSeconds / 30) * 100);
-    }
-
-    function closeAudioPlayer() {
-      clearInterval(playerTimer);
-      playerPlaying = false;
-      document.getElementById('audioPlayerBar').classList.add('hidden');
-    }
-
-    function openInfoModal(type) {
-      const title = document.getElementById('infoModalTitle');
-      const body = document.getElementById('infoModalBody');
-      if (type === 'shipping') {
-        title.textContent = 'Shipping & Handling';
-        body.innerHTML = `<p>All vinyl and merch ship directly from our warehouse in <strong>Austin, TX</strong> in heavy-duty mailer boxes with corner protectors.</p><p>In-stock orders ship within 3–5 business days. Strict limit of 1 per customer on hand-numbered splatter pressings.</p>`;
-      } else {
-        title.textContent = 'Store Policies';
-        body.innerHTML = `<p>Face-value pricing, zero corporate VIP bundles, and no surprise digital remix drops.</p><p>For order help, reply to your Austin confirmation email with your order number.</p>`;
-      }
-      document.getElementById('infoModal').classList.remove('hidden');
-    }
-
-    function closeInfoModal() {
-      document.getElementById('infoModal').classList.add('hidden');
-    }
-
-    function renderPictures() {
-      const grid = document.getElementById('picturesGrid');
-      if (!grid) return;
-      const pics = [
-        { title: "Back Porch Picnic Table", meta: "Jan 10, 2026 • Austin, TX", format: "35mm Film", tone: "from-slate-800 via-amber-950/50 to-slate-950" },
-        { title: "Europe Tour Flyer Scan", meta: "Feb 18, 2026 • Austin, TX", format: "Flatbed Scan", tone: "from-zinc-800 via-slate-900 to-black" },
-        { title: "Wings of Studio 6B", meta: "May 22, 2025 • New York, NY", format: "35mm Grain", tone: "from-slate-900 via-sky-950/40 to-black" },
-        { title: "Warm Amber Tungsten Rig", meta: "Nov 13, 2025 • Kia Forum, LA", format: "Soundboard Wide", tone: "from-amber-950/70 via-slate-900 to-black" },
-        { title: "Homecoming Finale Bow", meta: "Nov 23, 2025 • Moody Center, TX", format: "Maya Castellanos", tone: "from-stone-800 via-amber-950/40 to-slate-950" },
-        { title: "Arlyn Studios Tape Reel", meta: "June 2026 • Pressing Check", format: "Medium Format", tone: "from-slate-800 via-zinc-900 to-black" },
-        { title: "Telephone Mic — Soundcheck", meta: "Oct 11, 2025 • Ryman, TN", format: "35mm Film", tone: "from-amber-900/40 via-slate-900 to-slate-950" },
-        { title: "Debut Sessions Archive", meta: "June 2022 • Austin, TX", format: "Monochrome 35mm", tone: "from-zinc-700/60 via-zinc-900 to-black" }
-      ];
-      grid.innerHTML = pics.map((p, i) => `
-        <div class="group rounded-2xl overflow-hidden border border-white/10 bg-slate-900 flex flex-col">
-          <div class="relative aspect-[4/3] bg-gradient-to-br ${p.tone} film-grain p-4 flex flex-col justify-between">
-            <span class="self-end text-[9px] font-mono tracking-widest text-amber-300/70">FRAME 0${i + 1}A</span>
-            <span class="monogram-jh text-2xl text-white/15 group-hover:text-amber-300/35 transition">JH</span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <p class="text-[10px] uppercase tracking-wider text-amber-300/80 mb-1">${p.format}</p>
-              <h3 class="font-serif-editorial text-base text-white">${p.title}</h3>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2">${p.meta}</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    const tourData = {
-      EU: [
-        { date: "Apr 14, 2026", city: "Dublin, IE", venue: "3Olympia Theatre", status: "Completed • Sold Out" },
-        { date: "Apr 17, 2026", city: "London, UK", venue: "O2 Academy Brixton", status: "Completed • Sold Out" },
-        { date: "Apr 18, 2026", city: "London, UK", venue: "O2 Academy Brixton (Night 2)", status: "Completed • Sold Out" },
-        { date: "Apr 21, 2026", city: "Paris, FR", venue: "L’Olympia", status: "Completed • Sold Out" },
-        { date: "Apr 24, 2026", city: "Amsterdam, NL", venue: "Paradiso", status: "Completed • Sold Out" }
+    const tourDates = {
+      eu: [
+        { date: 'APR 14', city: 'DUBLIN, IE', venue: '3Olympia Theatre', status: 'CLEARED' },
+        { date: 'APR 17-18', city: 'LONDON, UK', venue: 'O2 Academy Brixton', status: 'CLEARED' },
+        { date: 'APR 21', city: 'PARIS, FR', venue: "L'Olympia", status: 'CLEARED' },
+        { date: 'APR 24', city: 'AMSTERDAM, NL', venue: 'Paradiso', status: 'CLEARED' }
       ],
-      NA: [
-        { date: "Oct 3–4, 2025", city: "Austin, TX", venue: "ACL Live at The Moody Theater", status: "Completed • Opening Nights" },
-        { date: "Oct 11, 2025", city: "Nashville, TN", venue: "Ryman Auditorium", status: "Completed • 90s Sellout" },
-        { date: "Oct 22, 2025", city: "New York, NY", venue: "Madison Square Garden", status: "Completed • Arena Upgrade" },
-        { date: "Oct 28, 2025", city: "Chicago, IL", venue: "United Center", status: "Completed • Arena Upgrade" },
-        { date: "Nov 13, 2025", city: "Los Angeles, CA", venue: "Kia Forum", status: "Completed • 17,500 Cap" },
-        { date: "Nov 23, 2025", city: "Austin, TX", venue: "Moody Center", status: "Completed • Homecoming Finale" }
+      na: [
+        { date: 'OCT 3-4', city: 'AUSTIN, TX', venue: 'ACL Live at Moody Theater', status: 'CLEARED' },
+        { date: 'OCT 11', city: 'NASHVILLE, TN', venue: 'Ryman Auditorium', status: 'CLEARED' },
+        { date: 'OCT 22', city: 'NEW YORK, NY', venue: 'Madison Square Garden', status: 'CLEARED' },
+        { date: 'NOV 13', city: 'LOS ANGELES, CA', venue: 'Kia Forum', status: 'CLEARED' },
+        { date: 'NOV 23', city: 'AUSTIN, TX', venue: 'Moody Center', status: 'BOSS STAGE' }
       ]
     };
 
-    function renderTour(leg) {
-      const euBtn = document.getElementById('tourTabEU');
-      const naBtn = document.getElementById('tourTabNA');
-      if (euBtn && naBtn) {
-        euBtn.className = leg === 'EU' ? 'px-4 py-1.5 rounded-full bg-amber-500 text-slate-950 font-semibold transition' : 'px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition';
-        naBtn.className = leg === 'NA' ? 'px-4 py-1.5 rounded-full bg-amber-500 text-slate-950 font-semibold transition' : 'px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition';
-      }
-      const list = document.getElementById('tourList');
-      if (!list) return;
-      list.innerHTML = tourData[leg].map(show => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-6 py-4 hover:bg-white/[0.03] transition">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
-            <span class="text-xs font-mono text-amber-300 w-28">${show.date}</span>
-            <div>
-              <p class="text-sm font-medium text-white">${show.city}</p>
-              <p class="text-xs text-slate-400">${show.venue}</p>
+    let bag = [];
+    let currentFilter = 'All';
+
+    function renderStore() {
+      const grid = document.getElementById('storeGrid');
+      const items = currentFilter === 'All' ? catalog : catalog.filter(i => i.format === currentFilter);
+      grid.innerHTML = items.map(item => `
+        <article class="pixel-box p-4 flex flex-col justify-between hover:border-[#ffb703] transition">
+          <div>
+            <div class="bg-[#0d0912] border-4 border-[#0a070d] p-4 mb-3 flex items-center justify-center cursor-pointer" onclick="openProductModal(${item.id})">
+              <div class="w-20 h-20 rounded-full border-4 border-[#0a070d] flex items-center justify-center shadow-inner" style="background: ${item.color};">
+                <div class="w-6 h-6 rounded-full bg-[#fff3d6] border-2 border-[#0a070d]"></div>
+              </div>
             </div>
+            <div class="flex items-center justify-between font-pixel text-[7px] mb-1">
+              <span class="text-[#ffb703]">${item.format}</span>
+              <span class="text-[#4ade80]">${item.limited === 'Open' ? 'OPEN' : 'LTD ' + item.limited}</span>
+            </div>
+            <h3 class="text-xl font-bold leading-tight cursor-pointer hover:text-[#ffb703]" onclick="openProductModal(${item.id})">${item.name}</h3>
+            <p class="text-base text-[#b8aec4] mt-1">${item.colorway}</p>
           </div>
-          <span class="text-[11px] uppercase tracking-wider text-slate-400">${show.status}</span>
-        </div>
+          <div class="mt-4 pt-3 border-t-2 border-[#fff3d6]/15 flex items-center justify-between">
+            <span class="font-pixel text-[10px] text-[#ffb703]">$${item.price.toFixed(2)}</span>
+            <button onclick="addToBag(${item.id})" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[8px] px-3 py-2 hover:bg-[#fff3d6]">+ BUY</button>
+          </div>
+        </article>
       `).join('');
     }
 
-    function handleSmsSignup(e) {
-      e.preventDefault();
-      const input = document.getElementById('smsInput');
-      const conf = document.getElementById('smsConfirmation');
-      conf.textContent = `You're on the list (${input.value}). We'll text before the next pressing drops.`;
-      conf.classList.remove('hidden');
-      input.value = '';
-      showToast('Added to SMS restock list');
-    }
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderStore();
+      });
+    });
 
     function openProductModal(id) {
-      const item = storeCatalog.find(i => i.id === id);
+      const item = catalog.find(i => i.id === id);
       if (!item) return;
-      const body = document.getElementById('productModalBody');
-      body.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <img src="${item.img}" alt="${item.name}" class="w-full rounded-2xl border border-white/10" />
-          <div>
-            <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${statusBadge(item.status)}">${item.status}</span>
-            <p class="text-xs uppercase tracking-widest text-amber-300 mt-3">${item.project}</p>
-            <h3 class="font-serif-editorial text-2xl text-white mt-1">${item.name}</h3>
-            <p class="text-xl font-semibold text-amber-200 mt-2 mb-3">$${item.price.toFixed(2)}</p>
-            <p class="text-xs text-slate-400 mb-4">${item.format} • ${item.releaseDate}</p>
-            <div class="mb-4">
-              <p class="text-[11px] uppercase tracking-wider text-white font-semibold mb-1.5">What’s Inside the Sleeve</p>
-              <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
-                ${item.inside.map(x => `<li>${x}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="mb-5">
-              <p class="text-[11px] uppercase tracking-wider text-white font-semibold mb-1.5">Tracklist Preview (click to play)</p>
-              <div class="flex flex-wrap gap-1.5">
-                ${item.tracks.map(t => `<button onclick="playPreview('${t.replace(/'/g, "\\'")}', '${item.project.replace(/'/g, "\\'")}')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-slate-300 hover:text-amber-200 transition">${t}</button>`).join('')}
-              </div>
-            </div>
-            <button onclick="${item.status === 'Out of Stock' ? `showToast('Added to waitlist for ${item.name}')` : `addToBag(${item.id}); closeProductModal();`}" class="w-full py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition ${item.status === 'Out of Stock' ? 'bg-white/10 text-slate-200 hover:bg-white/20' : 'bg-amber-500 text-slate-950 hover:bg-amber-400'}">
-              ${item.status === 'Out of Stock' ? 'Join Waitlist' : 'Add to Bag'}
-            </button>
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="space-y-3">
+          <p class="font-pixel text-[8px] text-[#4ade80]">${item.edition.toUpperCase()} • ${item.retailer.toUpperCase()}</p>
+          <h3 class="text-3xl font-bold leading-tight">${item.name}</h3>
+          <p class="text-xl text-[#ffb703]">${item.format} — ${item.colorway}</p>
+          <p class="text-lg text-[#d6cce0]">${item.extras}</p>
+          <p class="text-base text-[#9e92aa]">Pressing Run: ${item.limited} • Release: ${item.release}</p>
+          <div class="pt-3 flex items-center justify-between">
+            <span class="font-pixel text-sm text-[#4ade80]">$${item.price.toFixed(2)}</span>
+            <button onclick="addToBag(${item.id}); document.getElementById('productModal').classList.add('hidden');" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[9px] px-5 py-3 hover:bg-[#fff3d6]">ADD TO INV</button>
           </div>
         </div>
       `;
       document.getElementById('productModal').classList.remove('hidden');
     }
 
-    function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); }
-    function openListenModal() { document.getElementById('listenModal').classList.remove('hidden'); }
-    function closeListenModal() { document.getElementById('listenModal').classList.add('hidden'); }
-    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
-    function toggleBag(show) { document.getElementById('bagDrawer').classList.toggle('hidden', !show); }
+    document.getElementById('closeProductModal').addEventListener('click', () => document.getElementById('productModal').classList.add('hidden'));
+    document.getElementById('productModal').addEventListener('click', e => { if (e.target.id === 'productModal') e.target.classList.add('hidden'); });
 
     function addToBag(id) {
-      const item = storeCatalog.find(i => i.id === id);
+      const item = catalog.find(i => i.id === id);
       if (!item) return;
-      bag.push({ name: `${item.project} — ${item.name}`, price: item.price });
-      updateBagUI();
-      showToast(`Added "${item.name}" to your bag`);
+      bag.push(item);
+      updateBag();
+      document.getElementById('bagDrawer').classList.remove('hidden');
     }
-
-    function addMerchToBag(id) {
-      const item = merchCatalog.find(i => i.id === id);
-      if (!item) return;
-      bag.push({ name: item.name, price: item.price });
-      updateBagUI();
-      showToast(`Added "${item.name}" to your bag`);
-    }
-
     function removeFromBag(idx) {
       bag.splice(idx, 1);
-      updateBagUI();
+      updateBag();
     }
-
-    function updateBagUI() {
-      const badge = document.getElementById('bagCountBadge');
-      const list = document.getElementById('bagItemsList');
-      const subtotal = document.getElementById('bagSubtotal');
-      if (badge) badge.textContent = bag.length;
-      if (!list || !subtotal) return;
+    function updateBag() {
+      document.getElementById('bagBadge').textContent = bag.length;
+      const list = document.getElementById('bagItems');
       if (bag.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-400 text-center py-10">Your bag is currently empty.</p>`;
-        subtotal.textContent = '$0.00';
+        list.innerHTML = '<p class="text-xl text-[#9e92aa] text-center py-8">INVENTORY EMPTY</p>';
+        document.getElementById('bagSubtotal').textContent = '$0.00';
         return;
       }
       let total = 0;
-      list.innerHTML = bag.map((item, idx) => {
+      list.innerHTML = bag.map((item, i) => {
         total += item.price;
         return `
-          <div class="flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
-            <div>
-              <p class="text-xs font-medium text-white">${item.name}</p>
-              <p class="text-xs text-amber-300 mt-0.5">$${item.price.toFixed(2)}</p>
+          <div class="bg-[#0d0912] border-2 border-[#fff3d6]/30 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-lg font-bold truncate">${item.name}</p>
+              <p class="font-pixel text-[7px] text-[#ffb703]">$${item.price.toFixed(2)}</p>
             </div>
-            <button onclick="removeFromBag(${idx})" class="text-xs text-slate-400 hover:text-rose-400">Remove</button>
+            <button onclick="removeFromBag(${i})" class="pixel-btn bg-[#ff6b1a] text-[#0a070d] text-[8px] px-2 py-1">X</button>
           </div>
         `;
       }).join('');
-      subtotal.textContent = `$${total.toFixed(2)}`;
+      document.getElementById('bagSubtotal').textContent = '$' + total.toFixed(2);
     }
 
-    function showToast(msg) {
-      const t = document.getElementById('toastBox');
-      t.textContent = msg;
-      t.classList.remove('opacity-0', 'translate-y-4');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2800);
+    document.getElementById('openBagBtn').addEventListener('click', () => { updateBag(); document.getElementById('bagDrawer').classList.remove('hidden'); });
+    document.getElementById('closeBagBtn').addEventListener('click', () => document.getElementById('bagDrawer').classList.add('hidden'));
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      bag = [];
+      updateBag();
+      document.getElementById('bagDrawer').classList.add('hidden');
+    });
+
+    function renderTour(region) {
+      document.getElementById('tourList').innerHTML = tourDates[region].map(s => `
+        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-pixel text-[9px] text-[#ff6b1a] w-28">${s.date}</span>
+            <div>
+              <p class="text-2xl font-bold leading-none">${s.city}</p>
+              <p class="text-lg text-[#b8aec4]">${s.venue}</p>
+            </div>
+          </div>
+          <span class="font-pixel text-[8px] text-[#4ade80]">${s.status}</span>
+        </div>
+      `).join('');
+    }
+    document.getElementById('tourEuBtn').addEventListener('click', e => {
+      e.target.className = 'pixel-btn bg-[#ffb703] text-[#0a070d] text-[8px] px-3 py-2';
+      document.getElementById('tourNaBtn').className = 'pixel-btn bg-[#332440] text-[#fff3d6] text-[8px] px-3 py-2';
+      renderTour('eu');
+    });
+    document.getElementById('tourNaBtn').addEventListener('click', e => {
+      e.target.className = 'pixel-btn bg-[#ffb703] text-[#0a070d] text-[8px] px-3 py-2';
+      document.getElementById('tourEuBtn').className = 'pixel-btn bg-[#332440] text-[#fff3d6] text-[8px] px-3 py-2';
+      renderTour('na');
+    });
+
+    let isPlaying = false;
+    function playPreview(title, sub, dur) {
+      document.getElementById('playerTitle').textContent = title;
+      document.getElementById('playerSub').textContent = sub;
+      document.getElementById('playerDur').textContent = dur;
+      document.getElementById('miniPlayer').classList.remove('hidden');
+      isPlaying = true;
+      document.getElementById('togglePlayBtn').textContent = 'II';
+    }
+    document.getElementById('togglePlayBtn').addEventListener('click', e => {
+      isPlaying = !isPlaying;
+      e.target.textContent = isPlaying ? 'II' : '▶';
+    });
+    document.getElementById('closePlayerBtn').addEventListener('click', () => document.getElementById('miniPlayer').classList.add('hidden'));
+
+    document.getElementById('signupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('signupInput').value = '';
+      document.getElementById('signupConfirm').classList.remove('hidden');
+    });
+
+    // --- Playable Mini-Game: Navel Pulp Catch ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrap = document.getElementById('canvasWrap');
+    let score = 0;
+    let best = 0;
+    let gameRunning = false;
+    let player = { x: 180, y: 0, w: 46, h: 24, speed: 6 };
+    let items = [];
+    let keys = { left: false, right: false };
+    let spawnTimer = 0;
+
+    function resizeCanvas() {
+      canvas.width = wrap.clientWidth;
+      canvas.height = wrap.clientHeight;
+      player.y = canvas.height - 36;
+      if (player.x > canvas.width - player.w) player.x = Math.max(0, canvas.width - player.w);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function startGame() {
+      score = 0;
+      items = [];
+      spawnTimer = 0;
+      gameRunning = true;
+      document.getElementById('gameScore').textContent = score;
+      document.getElementById('gameOverlay').classList.add('hidden');
     }
 
-    applyMaintenanceState();
-    renderStore();
-    renderMerch();
-    renderPictures();
-    renderTour('EU');
-    updateBagUI();
+    document.getElementById('startGameBtn').addEventListener('click', startGame);
+    document.getElementById('resetGameBtn').addEventListener('click', startGame);
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+    });
+    window.addEventListener('keyup', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+    });
+
+    const btnLeft = document.getElementById('btnLeft');
+    const btnRight = document.getElementById('btnRight');
+    btnLeft.addEventListener('mousedown', () => keys.left = true);
+    btnLeft.addEventListener('mouseup', () => keys.left = false);
+    btnLeft.addEventListener('mouseleave', () => keys.left = false);
+    btnLeft.addEventListener('touchstart', e => { e.preventDefault(); keys.left = true; });
+    btnLeft.addEventListener('touchend', () => keys.left = false);
+    btnRight.addEventListener('mousedown', () => keys.right = true);
+    btnRight.addEventListener('mouseup', () => keys.right = false);
+    btnRight.addEventListener('mouseleave', () => keys.right = false);
+    btnRight.addEventListener('touchstart', e => { e.preventDefault(); keys.right = true; });
+    btnRight.addEventListener('touchend', () => keys.right = false);
+
+    function gameLoop() {
+      ctx.fillStyle = '#0d0912';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Floor strip
+      ctx.fillStyle = '#2b1e38';
+      ctx.fillRect(0, canvas.height - 12, canvas.width, 12);
+
+      if (gameRunning) {
+        if (keys.left) player.x -= player.speed;
+        if (keys.right) player.x += player.speed;
+        player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
+
+        spawnTimer++;
+        if (spawnTimer > 38) {
+          spawnTimer = 0;
+          const isVinyl = Math.random() < 0.25;
+          items.push({
+            x: Math.random() * (canvas.width - 28),
+            y: -20,
+            vy: 2.2 + Math.random() * 2.2,
+            type: isVinyl ? 'vinyl' : 'orange',
+            pts: isVinyl ? 25 : 10
+          });
+        }
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.y += it.vy;
+          // Draw item
+          ctx.font = '22px sans-serif';
+          ctx.fillText(it.type === 'vinyl' ? '💿' : '🍊', it.x, it.y);
+          // Collision
+          if (it.y >= player.y - 6 && it.y <= player.y + player.h && it.x + 20 >= player.x && it.x <= player.x + player.w) {
+            score += it.pts;
+            if (score > best) {
+              best = score;
+              document.getElementById('gameBest').textContent = best;
+            }
+            document.getElementById('gameScore').textContent = score;
+            items.splice(i, 1);
+          } else if (it.y > canvas.height + 20) {
+            items.splice(i, 1);
+          }
+        }
+      }
+
+      // Draw Player Crate
+      ctx.fillStyle = '#ff6b1a';
+      ctx.fillRect(player.x, player.y, player.w, player.h);
+      ctx.strokeStyle = '#fff3d6';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(player.x, player.y, player.w, player.h);
+      ctx.fillStyle = '#0a070d';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('JUDE', player.x + 11, player.y + 15);
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.onload = function () {
+      resizeCanvas();
+      renderStore();
+      renderTour('eu');
+      updateBag();
+      gameLoop();
+    };
   </script>
 </body>
 </html>
